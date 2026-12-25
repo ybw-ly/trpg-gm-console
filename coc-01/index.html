@@ -1,0 +1,91 @@
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>雾港 · COC 7 检定台</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:1230px;padding:20px;background:#0c171b;color:#ece4cc;font:16px/1.7 "Microsoft YaHei",sans-serif}header,.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}header{margin-bottom:16px}b,h1,h2,strong{color:#e9c88b}h1,h2{font: bold 23px SimSun,serif;letter-spacing:2px;margin:0}h2{font-size:19px;margin-bottom:10px}small,label{font-size:14px;color:#adbbb4}main{display:grid;grid-template-columns:minmax(0,1fr) 325px;gap:15px}.fill{flex:1}section{background:#142327;border:1px solid #72664e;padding:18px;box-shadow:inset 0 0 0 4px #0e191c;margin-bottom:13px}button,select{background:#233739;font:inherit;color:inherit;border:1px solid #63716c;padding:6px 12px;cursor:pointer}button:hover{border-color:#f5c478;color:#f5c478}button.go{background:#dfb772;color:#18201f;font-weight:bold}button:disabled{opacity:.5;cursor:default}.hero{background:linear-gradient(0deg,#081318 0%,transparent 80%),url(../design-01/crypt.png) 50% 23%/cover;height:206px;display:flex;flex-direction:column;justify-content:end;padding:20px;border:1px solid #5d675d}.hero strong{font: bold 26px SimSun,serif;color:#ffe4a8;margin-bottom:8px}.line{background:#0d191d;border-left:3px solid #ccaa70;padding:10px 13px;margin:12px 0}#result{margin-top:12px}.die{display:inline-grid;place-items:center;border:1px solid #937c51;background:#293834;width:51px;height:51px;font:bold 24px Georgia;color:#ffd894}em{color:#8edcc4;font-style:normal}hr{border:0;border-top:1px solid #425350;margin:14px 0}.stat{display:flex;justify-content:space-between;padding:4px 0}#ledger{font-size:14px;overflow:auto;max-height:276px}#ledger div{border-bottom:1px solid #344244;padding:7px 0}#buttons{margin-top:14px}#conditions{margin-top:10px}#actions{margin-top:12px}.tag{color:#a2d6c4;border:1px solid #477569;padding:2px 8px;font-size:13px}p{margin:10px 0}input{accent-color:#e7bf7c}#mask{padding:6px 0;color:#c1d6cd}
+@media(max-width:840px){main{display:block}.hero{height:185px}body{padding:10px;font-size:15px}section{padding:14px}header h1{width:100%}}
+</style>
+<header><h1>雾港　/　COC 7 检定台</h1><span class=tag>离线演练</span><div class=fill></div><select id=mode onchange="reset()"><option value=demo>固定示例</option><option value=random>随机演练</option></select><button onclick="reset()">重置场景</button></header>
+<main><div><div class=hero><strong>沉潮修道院 · 日轮门</strong><span id=story>潮水正漫过门槛。你想赶在水位升高前，找到铜门的开启机关。</span></div>
+<section><div class=row><h2 class=fill id=title>侦查检定</h2><span id=phase class=tag>01 / 声明行动</span></div>
+<div id=setup>
+<div class=row><label>侦查 <select id=skill><option>65</option><option>40</option><option>80</option></select></label><label>难度 <select id=diff><option value=0>普通</option><option selected value=1>困难</option><option value=2>极难</option></select></label></div>
+<div class=row id=conditions><label><input type=checkbox id=lamp checked>队友持灯照明 ＋1 奖励骰</label><label><input type=checkbox id=mist>水雾遮挡 ＋1 惩罚骰</label></div>
+<div class=row><label><input type=checkbox id=optional checked>允许花费幸运（可选规则）</label><label><input type=checkbox id=prior>今日已损失 7 SAN</label></div>
+<div class=line id=preview></div>
+<div id=odds></div><small>照明和水雾是本幕守秘人的裁定。示例把环境影响与难度分开，避免同一因素算两次。</small></div>
+<div id=result></div><div class=row id=buttons></div>
+</section>
+<section><h2>场景与物品</h2><div id=mask></div><small>演练中由同一人扮演调查员和守秘人。真实联机时双方权限分开，私密线索只发给指定调查员。</small></section></div>
+<aside><section><h2>林岚　·　调查员</h2><small>示例人物　/　历史研究员</small><hr><div id=stats></div></section><section><h2>结算记录</h2><div id=ledger></div></section></aside></main>
+<script src="coc.js"></script><script>
+const $=id=>document.getElementById(id), demo=()=>$('mode').value==='demo',draw=n=>Math.floor(Math.random()*n)+1
+let s
+function log(t){let el=document.createElement('div');el.textContent=t;$('ledger').prepend(el)}
+function controls(...list){$('buttons').replaceChildren();list.forEach(([text,fn],i)=>{let b=document.createElement('button');b.textContent=text;b.className=i?'':'go';b.onclick=()=>{if(!b.isConnected)return;fn()};$('buttons').append(b)})}
+function show(){
+ const stats=[['侦查',coc.limits(s.skill).join(' / ')],['智力 INT',70],['生命 HP','11 / 11'],['魔法 MP','12 / 12'],['幸运',s.luck],['理智 SAN',s.san+' / 99'],['今日累计损失',(60-s.san)+' / 12'],['侦查成长标记',s.mark?'已勾选':'未勾选'],['状态',s.state]]
+ $('stats').innerHTML=stats.map(([a,b])=>'<div class=stat><small>'+a+'</small><b>'+b+'</b></div>').join('')
+ $('mask').textContent=(s.clue?'已发现日轮暗扣':'暗扣未发现')+'　·　'+(s.door?'铜门已开启':'铜门紧闭')+'　·　潮位 '+s.tide+'/3　·　'+($('lamp').checked?'同伴持灯':'未借用灯光')
+}
+function reset(){
+ s={luck:42,san:$('prior').checked?53:60,state:'清醒',tide:1,skill:+$('skill').value,d:+$('diff').value,net:Number($('lamp').checked)-Number($('mist').checked)}
+ $('ledger').replaceChildren();$('setup').hidden=false;$('result').innerHTML=''
+ $('story').textContent='潮水正漫过门槛。你想赶在水位升高前，找到铜门的开启机关。'
+ const threshold=coc.limits(s.skill)[s.d]
+ $('title').textContent='侦查检定';$('phase').textContent='01 / 声明行动'
+ $('preview').textContent='通过需要 ≤ '+threshold+'　·　1 颗个位骰 ＋ '+(1+Math.abs(s.net))+' 颗十位骰　·　'+(s.net===1?'取较小值':s.net===-1?'取较大值':'正常百分骰')
+ $('odds').innerHTML='首次通过率　'+[-1,0,1].map((net,i)=>{const str=['惩罚','普通','奖励'][i]+' '+coc.chance(s.skill,s.d,net)+'%';return net===s.net?'<b>'+str+'</b>':str}).join('　')
+ log('当日初始 SAN 60。单次损失 ≥ 5 时检查临时疯狂，累计损失 ≥ 12 时检查不定性疯狂。')
+ controls(['掷侦查骰',()=>check(false)]);show()
+}
+function check(pushed){
+ $('setup').hidden=true;$('phase').textContent=pushed?'03 / 孤注一掷':'02 / 判断结果'
+ const n=1+Math.abs(s.net),unit=demo()?(pushed?2:8):draw(10)-1,tens=demo()?(pushed?[4,2]:[7,3]).slice(0,n):Array.from({length:n},()=>draw(10)-1)
+ const v=coc.percent(unit,tens,s.net),r=coc.options(v.result,s.skill,s.d,s.luck,pushed,$('optional').checked)
+ const die=x=>'<span class=die>'+x+'</span>'
+ $('result').innerHTML='<div class=row>个位 '+die(unit)+'　十位 '+tens.map(x=>die(x+'0')).join('')+'</div><p>候选 '+v.choices.join('、')+'　→　选用 <b>'+v.result+'</b></p><div class=line>'+r.rank+'　·　目标 ≤ '+r.target+'　·　<em>'+(r.ok?'通过':'未达要求')+'</em></div>'
+ log((pushed?'孤注一掷':'侦查')+'掷出 '+v.result+'，'+r.rank+'，'+(r.ok?'通过':'未通过')+'。')
+ if(r.ok)return resolve(true,false,pushed)
+ const opts=[]
+ if(r.cost)opts.push(['花 '+r.cost+' 幸运通过',()=>{s.luck-=r.cost;log('幸运 −'+r.cost+'，点数改为 '+r.target+'。不勾成长。');$('result').innerHTML+='<p>修正后 '+r.target+'，通过。幸运剩余 '+s.luck+'。</p>';resolve(true,true,false)}])
+ if(r.push)opts.push(['申请孤注一掷',push])
+ opts.push([pushed||r.fumble?'结算严重后果':'接受失败',()=>resolve(false,false,pushed||r.fumble)])
+ controls(...opts)
+}
+function push(){
+ $('result').innerHTML+='<div class=line>新方法：趟水摸索门底的凹槽。<br>守秘人预告：再失败，潮位升至 3，门道封死。本例沿用原骰组，第二次不能再花幸运。</div>'
+ controls(['守秘人批准并重投',()=>check(true)],['放弃重投',()=>resolve(false,false,false)])
+}
+function resolve(ok,spent,serious){
+ s.clue=ok;s.mark=ok&&!spent
+ if(!ok)s.tide=serious?3:2
+ log(ok?'获得线索 · 日轮暗扣。'+(s.mark?'勾选侦查成长。':''):serious?'潮水封死门道。':'潮位 +1，另寻入口。')
+ $('story').textContent=ok?'圆盘下有一枚暗扣。是否按下，由你决定。':serious?'水淹没了门道，必须撤回。':'水位又高了一截。队伍决定另寻入口。'
+ $('phase').textContent='04 / 场景结算';show()
+ controls(ok?['按下暗扣，打开铜门',openDoor]:['重新演练',reset])
+}
+function openDoor(){
+ s.door=true;show();$('story').textContent='门后是一片静止的海。水中有一个与你同步呼吸的倒影。'
+ $('title').textContent='理智检定　0 / 1D6';$('phase').textContent='05 / 目击异象'
+ $('result').innerHTML='<p>目标为当前 SAN '+s.san+'。成功无损失，失败损失 1D6，大失败损失 6。不能花幸运或孤注一掷。</p>'
+ log('开启铜门，触发一次理智检定。');controls(['掷理智骰',sanity])
+}
+function sanity(){
+ const n=demo()?74:draw(100),r=coc.sanity(s.san,60,n,demo()?5:draw(6))
+ const msg='SAN '+s.san+'　掷出 '+n+'，损失 '+r.loss+'　→　'+r.left
+ s.san=r.left;log(msg);$('result').innerHTML='<div class=line>'+msg+'</div>'
+ if(r.permanent)s.state='永久性疯狂'
+ else if(r.indef)s.state='不定性疯狂'
+ else if(r.needInt){s.state='等待智力检定';show();$('result').innerHTML+='<p>单次损失达到 5。智力检定成功意味着理解了眼前的恐怖，将陷入临时性疯狂。</p>';return controls(['掷智力骰',intCheck])}
+ finish()
+}
+function intCheck(){
+ const n=demo()?43:draw(100);s.state=n<=70?'临时性疯狂 '+(demo()?4:draw(10))+' 小时':'清醒'
+ log('INT 70，掷出 '+n+'，'+s.state);finish()
+}
+function finish(){
+ $('phase').textContent='06 / 本幕结束';show()
+ $('result').innerHTML+='<p><em>'+s.state+'</em>　'+(s.state.includes('疯狂')?'交给守秘人处理发作与后续。':'继续调查。')+'</p>'
+ log('结算完毕。');controls(['重新演练',reset])
+}
+$('setup').onchange=reset;reset()
+</script></html>

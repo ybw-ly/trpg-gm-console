@@ -1,0 +1,10 @@
+<!doctype html><html lang=zh><meta charset=utf-8><title>幻梦境 · 宇14 · 物品流转实测</title>
+<style>body{margin:3vw;background:#071321;color:#dde7ed;font:16px/1.65 system-ui}header{color:#78cbee;letter-spacing:3px}button{color:#bcdeed;background:#112738;border:1px solid #406888;padding:9px 16px;margin:3px;font:inherit;cursor:pointer}button.on,h1{color:#ffaf69}button.on{border-color:currentColor}section{display:grid;grid-template-columns:1fr 1fr;gap:12px}img{width:100%}a{color:#85ecda}small{color:#91b9c6}</style>
+<header>幻梦境　 /　 母舰 1E　 /　 宇普西龙 14 号站</header><h1>食堂里的蓝色磁带</h1>
+<nav></nav><p id=msg></p><section><div id=left></div><div id=right></div></section>
+<p>画面按事件配对，采样时间不同。点图看原始截图。预登录后，各席位只看自己画面，用键鼠操作。独立监督复核截图和动作。</p>
+<small>0.6 → 0.6.1　｜　隔离团副本，未测试公网、真实邀请登录及服务重启。同一素材对应一件物品，旁白按幕设置。脚本回归另用副本。</small>
+<script>const names={DM:'主持人',PL:'林岚',PL2:'方屿'}
+function show(box,[v,r,n]){const url='work/v'+'0'+v+'/'+r+'/'+r+n+'.png'
+box.innerHTML='0.'+String(v).split('').join('.')+'　'+names[r]+'　#'+n+'<a target="_blank" href="'+url+'"><img src="'+url+'"></a>'}
+for(const [t,a,b,m] of [["拒绝反馈",[6,"PL",4],[61,"PL",4],"首次申请被拒。新版明确说明处理结果，物品仍在场。"],["等待审批",[61,"DM",1],[61,"PL2",4],"主持人空态有操作说明。另一位玩家只能看见物品正在等待审批。"],["取走磁带",[6,"DM",6],[61,"DM",7],"对照两版的旁白。新版取走磁带后，桌面只剩一块方印。"],["确认转交",[61,"DM",8],[61,"PL2",11],"接收前仍由林岚持有。方屿可接收或拒绝。"],["持有人",[61,"DM",10],[61,"PL2",12],"确认后方屿背包只有一盘磁带，主持人可查看去向。"],["放回食堂",[61,"PL",9],[61,"PL",10],"林岚未关闭背包，磁带放回后按钮自动恢复。"],["恢复公映",[61,"DM",12],[61,"PL2",14],"两端画面和原旁白均恢复。"]]){const x=document.createElement('button');x.textContent=t;x.onclick=()=>{document.querySelectorAll('button').forEach(y=>y.className='');x.className='on';document.getElementById('msg').textContent=m;show(document.getElementById('left'),a);show(document.getElementById('right'),b)};document.querySelector('nav').append(x)}document.querySelectorAll('button')[2].click()</script>

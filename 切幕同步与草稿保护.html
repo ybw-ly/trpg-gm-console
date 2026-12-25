@@ -1,0 +1,10 @@
+<!doctype html><html lang=zh><meta charset=utf-8><title>幻梦境 · 宇14 · 切幕同步与草稿保护</title>
+<style>body{margin:3vw;background:#071321;color:#dde7ed;font:16px/1.65 system-ui}header{color:#78cbee;letter-spacing:3px}button{color:#bcdeed;background:#112738;border:1px solid #406888;padding:9px 16px;margin:3px;font:inherit;cursor:pointer}button.on,h1{color:#ffaf69}button.on{border-color:currentColor}section{display:grid;grid-template-columns:1fr 1fr;gap:12px}img{width:100%}a{color:#85ecda}small{color:#91b9c6}</style>
+<header>幻梦境　 /　 母舰 1E　 /　 宇普西龙 14 号站</header><h1>食堂 · 切幕同步与草稿保护</h1>
+<p>0.23.1　限速测试与三席排演独立进行。选择下方步骤对照截图，点击图片查看原始尺寸。</p><nav></nav><p id=msg></p><section><div id=left></div><div id=right></div></section>
+<p>画面按事件配对，采样时间不同。点图看原始截图。预登录后，各席位只看自己画面，用键鼠操作。独立监督复核截图和动作。</p>
+<small>代理仅监听本机。限速 512 KiB/s，背景 2,361,492 字节。数据只说明当前用例，未测试公网或外放音频。</small>
+<script>const names={DM:'主持人',PL:'林岚',PL2:'方屿'}
+function show(box,[v,r,n]){if(v===0){box.innerHTML=r+'<a href=work/v23/'+n+'.png><img src=work/v23/'+n+'.png></a>';return}const url='work/v'+v+'/'+r+'/'+r+n+'.png'
+box.innerHTML=(v===231?'0.23.1':'0.'+v)+'　'+names[r]+'　#'+n+'<a  href="'+url+'"><img src="'+url+'"></a>'}
+for(const [t,a,b,m] of [["低带宽修复前后",[0,"0.22 旧门仍可点击","before"],[0,"0.23 载入中","loading"],"独立网络测试。左侧前厅画面已配上内室说明，右侧在新图就绪前暂停旧目标操作。"],["解码完成",[0,"载入中","loading"],[0,"载入完成","ready"],"待新图就绪后一次更新画面与操作目标。"],["草稿保护",[231,"PL",1],[231,"PL",2],"切幕前已选磁带。切幕后保留文字，禁用旧行动。"],["重选目标",[231,"PL",3],[231,"PL",4],"重选虎斑猫后旧提示消失，发送的原文与新目标一致。"],["两席对照",[231,"DM",19],[231,"PL2",14],"同一条调查出现在主持人和另一名玩家的记录中。"],["10 分钟还原",[231,"DM",21],[231,"PL",6],"回到食堂蓝带，两名玩家确认停乐。"]]){const x=document.createElement('button');x.textContent=t;x.onclick=()=>{document.querySelectorAll('button').forEach(y=>y.className='');x.className='on';document.getElementById('msg').textContent=m;show(document.getElementById('left'),a);show(document.getElementById('right'),b)};document.querySelector('nav').append(x)}document.querySelectorAll('button')[0].click()</script>

@@ -1,0 +1,10 @@
+<!doctype html><html lang=zh><meta charset=utf-8><title>幻梦境 · 宇14 · 行动与检定</title>
+<style>body{margin:3vw;background:#071321;color:#dde7ed;font:16px/1.65 system-ui}header{color:#78cbee;letter-spacing:3px}button{color:#bcdeed;background:#112738;border:1px solid #406888;padding:9px 16px;margin:3px;font:inherit;cursor:pointer}button.on,h1{color:#ffaf69}button.on{border-color:currentColor}section{display:grid;grid-template-columns:1fr 1fr;gap:12px}img{width:100%}a{color:#85ecda}small{color:#91b9c6}</style>
+<header>幻梦境　 /　 母舰 1E　 /　 宇普西龙 14 号站</header><h1>食堂 · 行动与检定</h1>
+<p>母舰 1E　·　点击蓝色磁带，提出调查。撤销后重新检定，核对相同的行动编号。点图可看完整界面。</p><nav></nav><p id=msg></p><section><div id=left></div><div id=right></div></section>
+<p>画面按事件配对，采样时间不同。点图看原始截图。预登录后，各席位只看自己画面，用键鼠操作。独立监督复核截图和动作。</p>
+<small>0.14 → 0.14.1　｜　两轮 69 组现场截图和操作。另用隔离副本验证越权、重复掷骰、私密行动、手动取消、原位操作。两轮为独立副本，骰点不同。</small>
+<script>const names={DM:'主持人',PL:'林岚',PL2:'方屿'}
+function show(box,[v,r,n]){const url='work/v'+v+'/'+r+'/'+r+n+'.png'
+box.innerHTML='0.'+(v===14?'14':'14.1')+'　'+names[r]+'　#'+n+'<a target="_blank" href="'+url+'"><img src="'+url+'"></a>'}
+for(const [t,a,b,m] of [["调查蓝带",[14,"PL",1],[14,"PL",2],"林岚点击蓝色磁带，再发送行动。服务器分配编号 #dbfddc，记录场景、物件与行动原文。"],["旧版页面跳动",[14,"DM",2],[14,"DM",3],"主持人点击检定后，页面向下滚动约 410 像素。"],["撤销与重发",[14,"PL",6],[14,"PL",7],"第一次请求已撤回，林岚收到同一行动的新检定「读取编号」。"],["掷骰与队伍",[14,"PL",8],[14,"PL2",7],"公开检定掷出 72，目标低于 45。失败后压力加 1，旁观者能看到结果。"],["新版原位检定",[141,"DM",2],[141,"DM",3],"在原行动旁打开骰盘，林岚及原文自动带入。场景留在原位，浮窗下方的桌面记录暂时左移。"],["原位撤销",[141,"DM",4],[141,"DM",5],"撤销检定后，原行动可再次使用。"],["重新发起",[141,"DM",6],[141,"DM",7],"修改检定目的为读取编号，锁定原玩家林岚。"],["结果与实录",[141,"PL2",8],[141,"DM",8],"第二轮 #0e9ed8 掷出 25，低于目标 45，判定成功。方屿看到公开结果，主持人可在实录追溯。"]]){const x=document.createElement('button');x.textContent=t;x.onclick=()=>{document.querySelectorAll('button').forEach(y=>y.className='');x.className='on';document.getElementById('msg').textContent=m;show(document.getElementById('left'),a);show(document.getElementById('right'),b)};document.querySelector('nav').append(x)}document.querySelectorAll('button')[4].click()</script>

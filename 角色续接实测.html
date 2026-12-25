@@ -1,0 +1,10 @@
+<!doctype html><html lang=zh><meta charset=utf-8><title>幻梦境 · 宇14 · 角色续接实测</title>
+<style>body{margin:3vw;background:#071321;color:#dde7ed;font:16px/1.65 system-ui}header{color:#78cbee;letter-spacing:3px}button{color:#bcdeed;background:#112738;border:1px solid #406888;padding:9px 16px;margin:3px;font:inherit;cursor:pointer}button.on,h1{color:#ffaf69}button.on{border-color:currentColor}section{display:grid;grid-template-columns:1fr 1fr;gap:12px}img{width:100%}a{color:#85ecda}small{color:#91b9c6}</style>
+<header>幻梦境　 /　 母舰 1E　 /　 宇普西龙 14 号站</header><h1>服务重启后，谁能找回原角色？</h1>
+<nav></nav><p id=msg></p><section><div id=left></div><div id=right></div></section>
+<p>画面按事件配对，采样时间不同。点图看原始截图。预登录后，各席位只看自己画面，用键鼠操作。独立监督复核截图和动作。</p>
+<small>0.8 → 0.8.1　｜　隔离服务从本机端口 63093 重启至 59708。各角色使用原 Chrome 进程中的全新独立上下文预登录。测试口令只在内存中生成。截图内的角色手记为虚构示例。另一个副本通过脚本检查同名邀请、审批、改密、读档、私密实录和撤销。没有测试公网和真机跨设备。</small>
+<script>const names={DM:'主持人',PL:'林岚',PL2:'方屿'}
+function show(box,[v,r,n]){const url='work/v'+'0'+v+'/'+r+'/'+r+n+'.png'
+box.innerHTML='0.'+String(v).split('').join('.')+'　'+names[r]+'　#'+n+'<a target="_blank" href="'+url+'"><img src="'+url+'"></a>'}
+for(const [t,a,b,m] of [["设置续接",[8,"PL2",4],[8,"PL2",5],"两次输入不一致时禁止启用，改正后显示已设续接。"],["重进验证",[8,"PL2",7],[8,"PL2",8],"服务重启后，新席位需要额外验证。输错口令时未展示角色卡与桌面。"],["方屿的卡片",[8,"PL2",2],[8,"PL2",10],"速度 33 与排演手记恢复，检定失败累计的 1 点压力也保留下来。"],["林岚的背包",[8,"PL",5],[8,"PL",11],"新席位找回智力 42、手记和一盘蓝色磁带。"],["实物去向",[8,"DM",2],[8,"DM",8],"主持人核对重启前后的蓝色磁带持有人。"],["撤销前提醒",[81,"DM",2],[81,"DM",6],"首次尚未绑定，主持人取消。方屿设置后，第二次确认框提醒口令保持有效。"],["实录权限",[81,"DM",7],[81,"PL",6],"撤销记录仅主持人可读，林岚仍在团内。"],["断开席位",[81,"PL2",8],[81,"PL2",11],"取消后仍能发言。确认撤销后，方屿回到邀请页。"]]){const x=document.createElement('button');x.textContent=t;x.onclick=()=>{document.querySelectorAll('button').forEach(y=>y.className='');x.className='on';document.getElementById('msg').textContent=m;show(document.getElementById('left'),a);show(document.getElementById('right'),b)};document.querySelector('nav').append(x)}document.querySelectorAll('button')[2].click()</script>

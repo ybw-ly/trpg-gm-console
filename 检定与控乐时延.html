@@ -1,0 +1,26 @@
+<!doctype html><html lang=zh><meta charset=utf-8><title>幻梦境 · 宇14 · 检定与控乐时延</title>
+<style>body{margin:3vw;background:#071321;color:#dde7ed;font:16px/1.65 system-ui}header{color:#78cbee;letter-spacing:3px}button{color:#bcdeed;background:#112738;border:1px solid #406888;padding:9px 16px;margin:3px;font:inherit;cursor:pointer}button.on,h1{color:#ffaf69}button.on{border-color:currentColor}section{display:grid;grid-template-columns:1fr 1fr;gap:12px}img{width:100%}a{color:#85ecda}small{color:#91b9c6}</style>
+<header>幻梦境　 /　 母舰 1E　 /　 宇普西龙 14 号站</header><h1>食堂 · 检定与控乐时延</h1>
+<p>0.21　从发起调查到掷骰结果，再到配乐控制。</p><table style="width:100%;text-align:left;line-height:1.9"><thead><tr><th>点击起算 · 中位数 ms</th><th>回环 · 0.20 → 0.21</th><th>往返 +160 ms</th><th>延迟组 · 橙色旧版，青色新版</th></tr></thead><tr><td>放映 → 场景变量出现</td><td>53 → 60</td><td>261 → 279</td><td style="width:34%"><div style="background:#bf8a67;height:6px;width:32.625%"></div><div style="background:#6ee5cd;height:6px;margin-top:3px;width:34.875%"></div></td></tr><tr><td>发送行动 → 主持人记录</td><td>46 → 62</td><td>145 → 136</td><td style="width:34%"><div style="background:#bf8a67;height:6px;width:18.125%"></div><div style="background:#6ee5cd;height:6px;margin-top:3px;width:17%"></div></td></tr><tr><td>发起检定 → 玩家掷骰按钮</td><td>379 → 45</td><td>745 → 293</td><td style="width:34%"><div style="background:#bf8a67;height:6px;width:93.125%"></div><div style="background:#6ee5cd;height:6px;margin-top:3px;width:36.625%"></div></td></tr><tr><td>玩家掷骰 → 主持人收到结果</td><td>47 → 61</td><td>143 → 145</td><td style="width:34%"><div style="background:#bf8a67;height:6px;width:17.875%"></div><div style="background:#6ee5cd;height:6px;margin-top:3px;width:18.125%"></div></td></tr><tr><td>暂停 → 播放器暂停</td><td>560 → 42</td><td>426 → 266</td><td style="width:34%"><div style="background:#bf8a67;height:6px;width:53.25%"></div><div style="background:#6ee5cd;height:6px;margin-top:3px;width:33.25%"></div></td></tr><tr><td>继续 → 播放器就绪</td><td>454 → 44</td><td>685 → 279</td><td style="width:34%"><div style="background:#bf8a67;height:6px;width:85.625%"></div><div style="background:#6ee5cd;height:6px;margin-top:3px;width:34.875%"></div></td></tr></table><details><summary>测量方法和原始样本</summary><p>每版每组 4 轮。仅林岚经过临时反向代理，延迟组上下行各加 80 ms。独立自动化脚本记录点击，在对端状态变化后再等一帧。放映时交替切换食堂场景中的猫与磁带，音乐用已载入的循环曲目。未限制带宽，未实测扬声器输出。桌面截图与计时分开采集。</p><pre>版本　链路　放映　行动　检定　结果　暂停　继续
+0.20　本地　 129　  45　  62　  60　 793　 579
+0.20　本地　  45　  46　 996　  47　 312　 329
+0.20　本地　  45　  46　 279　  46　 810　  45
+0.20　本地　  60　  61　 478　  45　 327　 778
+0.20　延迟　 213　 144　 576　 144　 607　 544
+0.20　延迟　 295　 163　 662　 129　 244　 308
+0.20　延迟　 277　 146　 827　 145　 642　1044
+0.20　延迟　 245　 128　1062　 142　 125　 825
+0.21　本地　 159　  52　  42　  62　  61　  45
+0.21　本地　  45　  62　  60　  61　  40　  57
+0.21　本地　  61　  61　  45　  60　  39　  43
+0.21　本地　  58　  62　  44　  55　  44　  43
+0.21　延迟　 293　 144　 301　 151　 206　 277
+0.21　延迟　 278　 128　 278　 146　 276　 279
+0.21　延迟　 279　 128　 293　 144　 291　 279
+0.21　延迟　 279　 163　 293　 137　 255　 290</pre></details><nav></nav><p id=msg></p><section><div id=left></div><div id=right></div></section>
+<p>画面按事件配对，采样时间不同。点图看原始截图。预登录后，各席位只看自己画面，用键鼠操作。独立监督复核截图和动作。</p>
+<small>本机隔离排演，实际音频输出和公网环境未测。临时本地代理已退出。</small>
+<script>const names={DM:'主持人',PL:'林岚',PL2:'方屿'}
+function show(box,[v,r,n]){if(v===0){box.innerHTML='独立网络测试 · '+r+'<a target=_blank href=work/qa21/'+n+'.png><img src=work/qa21/'+n+'.png></a>';return}const url='work/v'+v+'/'+r+'/'+r+n+'.png'
+box.innerHTML=(v===181?'0.18.1':'0.'+v)+'　'+names[r]+'　#'+n+'<a target="_blank" href="'+url+'"><img src="'+url+'"></a>'}
+for(const [t,a,b,m] of [["下发检定",[21,"DM",7],[21,"PL",6],"林岚调查虎斑猫，主持人将手填的母舰检定关联到原行动。"],["公开结果",[21,"DM",9],[21,"PL2",8],"方屿无需掷骰，可看到林岚的 11 点关键成功。"],["暂停与继续",[21,"PL2",11],[21,"PL2",13],"方屿先看到房间已暂停，随后播放进度显示 4 秒。"],["时钟漏点",[21,"DM",15],[21,"DM",17],"快速点击时钟和下一事件后仍是 00:05。打开窗口后 480 毫秒内操作会被忽略。"],["10 分钟",[21,"DM",19],[21,"PL",14],"分步重试成功。蓝色磁带重新出现，配乐停止。"]]){const x=document.createElement('button');x.textContent=t;x.onclick=()=>{document.querySelectorAll('button').forEach(y=>y.className='');x.className='on';document.getElementById('msg').textContent=m;show(document.getElementById('left'),a);show(document.getElementById('right'),b)};document.querySelector('nav').append(x)}document.querySelectorAll('button')[1].click()</script>

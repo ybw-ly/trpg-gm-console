@@ -1,0 +1,10 @@
+<!doctype html><html lang=zh><meta charset=utf-8><title>幻梦境 · 宇14 · 人物卡实测</title>
+<style>body{margin:3vw;background:#071321;color:#dde7ed;font:16px/1.65 system-ui}header{color:#78cbee;letter-spacing:3px}button{color:#bcdeed;background:#112738;border:1px solid #406888;padding:9px 16px;margin:3px;font:inherit;cursor:pointer}button.on,h1{color:#ffaf69}button.on{border-color:currentColor}section{display:grid;grid-template-columns:1fr 1fr;gap:12px}img{width:100%}a{color:#85ecda}small{color:#91b9c6}</style>
+<header>幻梦境　 /　 母舰 1E　 /　 宇普西龙 14 号站</header><h1>从人物卡到桌面实录</h1>
+<nav></nav><p id=msg></p><section><div id=left></div><div id=right></div></section>
+<p>画面按事件配对，采样时间不同。点图看原始截图。预登录后，各席位只看自己画面，用键鼠操作。独立监督复核截图和动作。</p>
+<small>0.7 → 0.7.1　｜　这里展示的是测试用虚构手记。游戏内仅本人席位可读，实录导出不含手记。换席位不会继承原卡。独立副本验证了三端文本导出与过期更新拦截。</small>
+<script>const names={DM:'主持人',PL:'林岚',PL2:'方屿'}
+function show(box,[v,r,n]){const url='work/v'+'0'+v+'/'+r+'/'+r+n+'.png'
+box.innerHTML='0.'+String(v).split('').join('.')+'　'+names[r]+'　#'+n+'<a target="_blank" href="'+url+'"><img src="'+url+'"></a>'}
+for(const [t,a,b,m] of [["取消填写",[7,"PL2",2],[7,"PL2",3],"取消后重开，未提交的力量和手记均已清空。"],["检定与压力",[7,"PL2",5],[7,"PL2",6],"力量 12，掷出 71，失败后个人检定压力和队伍栏各显示 +1。"],["生命同步",[7,"PL2",6],[7,"PL2",11],"卡片保持打开时，主持人将生命从 6/12 改为 5/12，轻伤。"],["随身物品",[7,"PL",9],[7,"DM",10],"林岚的背包与智力检定同步，私人手记没有进入公开记录。"],["取消修改",[71,"PL2",2],[71,"PL2",3],"保存速度 37、优势。另填力量后取消，重开仍然选中原项目。"],["实录补记",[71,"PL2",6],[71,"PL2",7],"实录保持打开，收到生命与状态更新。"],["重开选项",[7,"PL",9],[71,"PL",4],"林岚重开人物卡。0.7 默认选择力量，0.7.1 保留智力与受训 +10。"],["两端实录",[71,"DM",3],[71,"PL",5],"主持人和林岚都可以核对改血前后的公开状态。"]]){const x=document.createElement('button');x.textContent=t;x.onclick=()=>{document.querySelectorAll('button').forEach(y=>y.className='');x.className='on';document.getElementById('msg').textContent=m;show(document.getElementById('left'),a);show(document.getElementById('right'),b)};document.querySelector('nav').append(x)}document.querySelectorAll('button')[2].click()</script>

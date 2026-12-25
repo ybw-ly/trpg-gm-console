@@ -1,0 +1,36 @@
+<!doctype html><html lang=zh><meta charset=utf-8><title>幻梦境 · 宇14 · 操作延迟与席位预览</title>
+<style>body{margin:3vw;background:#071321;color:#dde7ed;font:16px/1.65 system-ui}header{color:#78cbee;letter-spacing:3px}button{color:#bcdeed;background:#112738;border:1px solid #406888;padding:9px 16px;margin:3px;font:inherit;cursor:pointer}button.on,h1{color:#ffaf69}button.on{border-color:currentColor}section{display:grid;grid-template-columns:1fr 1fr;gap:12px}img{width:100%}a{color:#85ecda}small{color:#91b9c6}</style>
+<header>幻梦境　 /　 母舰 1E　 /　 宇普西龙 14 号站</header><h1>食堂 · 操作延迟与席位预览</h1>
+<p>0.20　同一张定向图片，比较定时轮询与增加席位通知后的延迟。</p><table style="width:100%;text-align:left;border-spacing:0 3px;font-variant-numeric:tabular-nums"><thead><tr><th>林岚链路</th><th>点击起算</th><th>原轮询</th><th>加通知</th><th>中位数 · 毫秒</th><th>优化后范围</th></tr></thead><tr><td>本机</td><td>玩家看到</td><td>485</td><td style="color:#8ff8d8">127</td><td style="width:30%"><div style="background:#ad7c59;width:28.529411764705884%;height:6px"></div><div style="background:#6ee5cd;width:7.470588235294118%;height:6px;margin-top:4px"></div></td><td>96–143</td></tr><tr><td>本机</td><td>DM 加载回执</td><td>586</td><td style="color:#8ff8d8">154</td><td style="width:30%"><div style="background:#ad7c59;width:34.470588235294116%;height:6px"></div><div style="background:#6ee5cd;width:9.058823529411764%;height:6px;margin-top:4px"></div></td><td>129–174</td></tr><tr><td>本机</td><td>玩家撤下</td><td>384</td><td style="color:#8ff8d8">29</td><td style="width:30%"><div style="background:#ad7c59;width:22.58823529411765%;height:6px"></div><div style="background:#6ee5cd;width:1.7058823529411764%;height:6px;margin-top:4px"></div></td><td>27–46</td></tr><tr><td>往返 +160 ms</td><td>玩家看到</td><td>959</td><td style="color:#8ff8d8">525</td><td style="width:30%"><div style="background:#ad7c59;width:56.411764705882355%;height:6px"></div><div style="background:#6ee5cd;width:30.88235294117647%;height:6px;margin-top:4px"></div></td><td>497–529</td></tr><tr><td>往返 +160 ms</td><td>DM 加载回执</td><td>1658</td><td style="color:#8ff8d8">618</td><td style="width:30%"><div style="background:#ad7c59;width:97.52941176470588%;height:6px"></div><div style="background:#6ee5cd;width:36.35294117647059%;height:6px;margin-top:4px"></div></td><td>580–628</td></tr><tr><td>往返 +160 ms</td><td>玩家撤下</td><td>704</td><td style="color:#8ff8d8">262</td><td style="width:30%"><div style="background:#ad7c59;width:41.411764705882355%;height:6px"></div><div style="background:#6ee5cd;width:15.411764705882353%;height:6px;margin-top:4px"></div></td><td>258–277</td></tr></table><details><summary>测量方法与全部样本</summary><p>每组 6 次。浏览器捕获主持人实际点击，用两次动画帧回调近似可见时间。回执计到主持台出现 1/1。仅林岚经回环代理，慢速组请求与响应各延迟 80 ms。固定素材，未限制带宽。此处用独立脚本测量，与下方三席截图分开。</p><pre>原轮询　单位 ms · 展示 / 回执 / 撤回
+ok   360   460   508
+ok   408   508   145
+ok   562   663   46
+ok   362   463   459
+ok   775   858   309
+ok   912   1045   762
+lag   1180   1880   830
+lag   360   1094   559
+lag   478   1195   892
+lag   1028   1744   577
+lag   1043   1727   1044
+lag   889   1589   195
+
+加通知　单位 ms · 展示 / 回执 / 撤回
+ok   128   145   43
+ok   143   162   28
+ok   126   164   27
+ok   96   131   30
+ok   129   129   46
+ok   124   174   27
+lag   528   628   262
+lag   529   613   258
+lag   528   628   261
+lag   497   580   261
+lag   522   622   277
+lag   512   595   275</pre></details><nav></nav><p id=msg></p><section><div id=left></div><div id=right></div></section>
+<p>画面按事件配对，采样时间不同。点图看原始截图。预登录后，各席位只看自己画面，用键鼠操作。独立监督复核截图和动作。</p>
+<small>临时反向代理仅监听本机，已关闭。对林岚的同步请求加 650 毫秒延迟，分别中断首次取图和回执，挂起一次轮询，再断流约 8 秒。方屿直连。未测真正跨网、带宽限制和公网安全。</small>
+<script>const names={DM:'主持人',PL:'林岚',PL2:'方屿'}
+function show(box,[v,r,n]){if(v===0){box.innerHTML='独立网络测试 · '+r+'<a target=_blank href=work/qa20/'+n+'.png><img src=work/qa20/'+n+'.png></a>';return}const url='work/v'+v+'/'+r+'/'+r+n+'.png'
+box.innerHTML=(v===181?'0.18.1':'0.'+v)+'　'+names[r]+'　#'+n+'<a target="_blank" href="'+url+'"><img src="'+url+'"></a>'}
+for(const [t,a,b,m] of [["悬停看席位",[20,"DM",5],[20,"PL2",6],"方屿看到虎斑猫，音乐正在播放。主持人可在选图时悬停放大。"],["素材库内回复",[20,"DM",8],[20,"DM",9],"蓝带从已加载变为已回复。林岚本机声音未启用。"],["临时展示隔离",[20,"PL",5],[20,"PL2",10],"仅林岚收到蓝带。方屿仍见猫图和公开记录。"],["移开与撤回",[20,"DM",10],[20,"DM",12],"移开关闭预览。素材库说明完整可见，撤回后恢复公映。"],["弱网入场",[0,"首次断开","entry"],[0,"自动恢复","recovered"],"首次席位验证、桌面读取、图片请求分别中断一次，自动恢复。"],["断流撤回",[0,"断流时","cut"],[0,"恢复后","rejoin"],"另库脚本模拟林岚断流，回报过期。撤回后重连，没有重现已撤回的图片。"]]){const x=document.createElement('button');x.textContent=t;x.onclick=()=>{document.querySelectorAll('button').forEach(y=>y.className='');x.className='on';document.getElementById('msg').textContent=m;show(document.getElementById('left'),a);show(document.getElementById('right'),b)};document.querySelector('nav').append(x)}document.querySelectorAll('button')[1].click()</script>

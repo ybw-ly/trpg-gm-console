@@ -1,0 +1,120 @@
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>幻梦境 · 放映桌</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#101719;color:#eef1eb;font:15px/1.6 system-ui,"Microsoft Yahei";max-width:1660px;padding:0 3vw 32px}header,nav,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{min-height:80px}strong{font-size:22px;letter-spacing:3px}small,label,.muted{color:#9aafad;font-size:13px}.space{flex:1}main{display:grid;grid-template-columns:minmax(0,1fr) minmax(305px,27%);gap:18px}section,dialog{border:1px solid #334245;background:#192326;border-radius:16px;padding:18px;color:inherit}section+section{margin-top:16px}
+button,input,select,textarea{background:#243235;border:1px solid #405254;border-radius:8px;padding:9px 13px;color:inherit;font:inherit;max-width:100%}button{cursor:pointer}button:hover{border-color:#e8c788}button:disabled{opacity:.45;cursor:default}.gold,.active{background:#f2ce8f;color:#222b29;font-weight:650}button.gold:hover{background:#ffe0a9}input{min-width:0}h3{margin:0 0 12px}#stage{aspect-ratio:16/9;position:relative;overflow:hidden;background:#080f11;border-radius:14px;display:grid;place-items:center}#stage>*{position:absolute;width:100%;height:100%;object-fit:contain}#stage:fullscreen{height:100vh}#cover{display:grid;place-content:center;text-align:center;background:radial-gradient(circle at 70% 35%,#fff6c9 0 6%,#ffda8724 6.2%,transparent 26%),linear-gradient(#123441,#69908b 58%,#354e55 59%,#12282f)}
+#cover:before,#cover:after{content:"";position:absolute;inset:0;background:#193b41;clip-path:polygon(0 33%,12% 50%,24% 46%,47% 64%,60% 67%,82% 51%,90% 45%,100% 51%,100% 70%,0 70%)}#cover:after{background:#0f2229;clip-path:polygon(0 61%,19% 76%,39% 83%,0 86%,0 100%,100% 100%,100% 61%,79% 72%,67% 87%,56% 100%,0 100%)}
+#cover div{z-index:1;text-shadow:0 3px 18px #092024;font:600 clamp(30px,4vw,80px) Georgia,SimSun;letter-spacing:.19em}#cover span{display:block;font:12px system-ui;color:#fff1c9;letter-spacing:.4em;margin-bottom:14px}
+nav{padding:12px 0}#bag{margin:16px 0;display:flex;flex-wrap:wrap;gap:9px}#bag button{width:61px;height:61px;padding:0;font:bold 17px Georgia;border-radius:16px 8px;box-shadow:inset 0 -4px #0002}#bag .active{transform:translateY(-4px)}
+#feed{overflow:auto;max-height:65vh;flex:1}aside section{display:flex;flex-direction:column;height:100%;min-height:430px}article{padding:14px 0;border-bottom:1px solid #324043;overflow-wrap:anywhere;white-space:pre-wrap}b{color:#efcb8a}.pass{color:#80dbc0}#notice{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#ffe2b6;color:#222;padding:12px 22px;border-radius:10px;z-index:10}dialog{width:min(540px,95vw)}dialog::backdrop{background:#071011ad}dialog .row{margin:12px 0}textarea{width:100%}#login{max-width:460px;margin:20vh auto} [hidden]{display:none!important}@media(max-width:840px){main{display:block}aside{margin-top:14px}header{padding:14px 0}button{padding:8px 10px}#feed{height:340px}}
+button,input,textarea,select,section,dialog{border-radius:0}section,dialog{box-shadow:inset 0 0 0 3px #091517;border-color:#786347}strong{font-family:SimSun,serif;color:#f0c680}</style>
+<header><strong>◈ 幻梦境</strong><small>放映桌</small><div class=space></div><span id=who></span><button data-host id=manage>邀请玩家</button><button data-host id=config>规则库</button><button id=theatre class=gold hidden onclick="location.assign('/play')">双层放映台</button><button id=exit hidden>退出</button></header>
+<section id=login><h3>加入放映桌</h3><p id="unitHint9" hidden></p><p id="exitHint9" hidden>席位已失效，可能已过期或被主持人撤销。请联系主持人获取新的同名邀请。已设置角色续接的玩家，入团后还需输入续接口令。</p><div class=row><input type=password class=space id=code placeholder="输入一次性邀请码"><button id=join class=gold>进入</button></div></section>
+<section id=waiting hidden><h3>等待主持人批准</h3>请私聊主持人核对这六位数字，申请五分钟内有效。<p><strong id=verify></strong></p><button id=cancel>取消申请</button></section><main hidden id=room><div>
+<div id=stage><div id=cover><div><span id=chapter></span><i id=title></i></div></div><img hidden id=pic alt="当前幻灯片"></div>
+<nav><button id=prev data-host>←</button><small id=page></small><button id=next data-host>→</button><div class=space></div><button data-host id=upload>导入图片</button><input type=file multiple hidden accept="image/png,image/jpeg,image/webp" id=files><button id=full>全屏</button></nav>
+<section><div class=row><strong>我的骰袋</strong><div class=space></div><b id=rule></b></div><small id=hint></small><div id=bag></div>
+<div class=row><button id=all>全选</button><button id=clear>清空</button><span class=space id=pool></span><button class=gold id=roll>组合掷骰</button></div></section></div>
+<aside><section><div class=row><button id=history class=active>判定记录</button><button id=chat>QQ 群聊</button></div><p class=muted id=status></p><div id=feed></div><div hidden id=compose><textarea id=msg maxlength=500 placeholder="将通过同一个 QQ 账号发送"></textarea><button class=gold id=send>发送到群</button></div></section></aside></main>
+<dialog id=people><div class=row><strong class=space>玩家席位</strong><button onclick="this.closest('dialog').close()">关闭</button></div>
+<small>邀请码仅可使用一次，15 分钟有效。私聊核对六位数字后再批准。批准后席位有效 12 小时。QQ 权限仅授予有权查看该群的玩家。</small><div class=row><input id=nickname class=space placeholder="玩家昵称"><select id=access><option value=0>不看群聊</option><option value=1>仅看群聊</option><option value=2>查看和发言</option></select><button id=invite class=gold>创建</button></div><div id=list></div><textarea readonly hidden id=copybox></textarea></dialog>
+<dialog id=editor><div class=row><strong class=space>判定规则</strong><button onclick="this.closest('dialog').close()">关闭</button></div><div id=presets class=row></div><small>bag 每个数字代表一颗骰子的面数。sum 求和，max 取最高，count 统计达到 threshold 的骰子数。分数 ≥ target 即成功。可用 "bags":{"小林":[6,8]} 单独指定玩家骰袋。</small><textarea id=json rows=11></textarea><div class=row><button id=import>导入 JSON</button><input type=file hidden id=rf accept=".json"><button id=apply class=gold>全桌应用</button></div></dialog>
+<div id=notice hidden></div>
+<script>
+const $=id=>document.getElementById(id),show=(id,v)=>$(id).hidden=!v,click=(id,fn)=>$(id).onclick=fn
+const joinUnit=new URLSearchParams(location.search).get('unit')||''
+if(joinUnit){$('unitHint9').hidden=false;$('unitHint9').textContent='正在加入：'+joinUnit+'（请输入主持人给你的邀请码）'}
+if(sessionStorage.getItem('expired9')){document.getElementById('exitHint9').hidden=false;sessionStorage.removeItem('expired9')}
+let token=location.hash.slice(1)||sessionStorage.getItem('seat'),s,selection=new Set(),chat=false,timer,loading=false
+history.replaceState(null,'',location.pathname)
+function warn(msg){const n=$('notice');(document.querySelector('dialog[open]')||document.body).append(n);show('notice',true);n.textContent=msg;clearTimeout(timer);timer=setTimeout(()=>show('notice',false),3500)}
+function logout(){sessionStorage.removeItem("seat");location.reload()}
+async function api(path,b={}){
+ const r=await fetch('/'+path,{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(b)})
+ if(r.status===401){sessionStorage.clear();token='';if(s||!$('waiting').hidden)logout()}
+ if(!r.ok)throw Error((await r.json()).error)
+ return path==='slide'?r.blob():r.json()
+}
+function btn(parent,label,fn){const el=document.createElement('button');el.textContent=label;el.onclick=fn;parent.append(el);return el}
+function dice(){
+ $('bag').replaceChildren()
+ s.rule.bag.forEach((n,i)=>{const b=btn($('bag'),'D'+n,()=>{if(selection.has(i))selection.delete(i);else selection.add(i);dice()});b.classList.toggle('active',selection.has(i));b.setAttribute('aria-pressed',selection.has(i))})
+ $('pool').textContent=[...selection].map(i=>'D'+s.rule.bag[i]).join(' + ')||'点击骰子加入组合';$('roll').disabled=!selection.size
+}
+function feed(){
+ $('chat').classList.toggle('active',chat);$('history').classList.toggle('active',!chat)
+ $('status').textContent=chat?(s.qq.status+(s.access===1?' · 只读':' · 仅显示接入后的消息')):'全桌可见 · 最新在上'
+ show('compose',chat&&s.access===2&&s.qq?.status==='已连接')
+ const f=$('feed');f.replaceChildren()
+ for(const x of chat?s.qq.messages:s.logs){
+ const a=document.createElement('article'),h=document.createElement('b');h.textContent=x.name+(chat?'':'  ·  '+(x.pass?'成功':'失败')+'  '+x.score+' / '+x.target);if(x.pass)h.className='pass'
+ a.append(h,'\n'+(chat?x.text:x.sides.map((n,i)=>'D'+n+'〔'+x.values[i]+'〕').join(' ')+'\n'+x.rule+' · '+x.time));f.append(a)
+ }
+ if(!f.children.length)f.textContent=chat?'暂无群消息':'选好骰子后，第一条判定会出现在这里。'
+}
+async function refresh(){
+ if(!token||loading)return
+ loading=true
+ try{
+ const t=await api('state'),old=s
+ if(t.locked){sessionStorage.setItem('seat',token);location.replace('/play');return}
+ if(t.pending){show('login',false);show('waiting',true);$('verify').textContent=t.code;return}
+ show('waiting',false)
+ if(old?.seq!==t.seq){
+ if(!t.title){const blob=await api('slide');URL.revokeObjectURL($('pic').src);$('pic').src=URL.createObjectURL(blob)}
+ show('pic',!t.title);show('cover',t.title);$('title').textContent=t.title;$('chapter').textContent='CHAPTER  0'+(t.index+1)
+ $('page').textContent=(t.index+1)+' / '+t.total;$('prev').disabled=!t.index;$('next').disabled=t.index+1===t.total
+ }
+ s=t;sessionStorage.setItem('seat',token)
+ show('login',false);show('room',true);show('exit',true);show('theatre',true);show('chat',s.access)
+ document.querySelectorAll('[data-host]').forEach(e=>e.hidden=!s.admin);$('who').textContent=(s.unit?s.unit+' · ':'')+s.name;$('access').hidden=!s.qq
+ if(old?.version!==s.version){selection.clear();dice();$('rule').textContent=s.rule.name;$('hint').textContent=({sum:'点数之和',max:'最高点数',count:'点数 ≥ '+s.rule.threshold+' 的骰子数量'}[s.rule.mode]||s.rule.mode)+' ≥ '+s.rule.target+' 即成功'}
+ if(JSON.stringify([old?.logs,old?.qq])!==JSON.stringify([s.logs,s.qq]))feed()
+ if(s.admin&&JSON.stringify(old?.users)!==JSON.stringify(s.users)){
+ const waiting=s.users.filter(p=>p.status==='pending').length
+ $('manage').textContent=waiting?'待审批 · '+waiting:'邀请玩家'
+ $('list').replaceChildren();show('copybox',false)
+ for(const p of s.users){const row=document.createElement('div');row.className='row';row.append(p.name+' · '+$('access').options[p.access].text)
+ const label={invited:'待领取',pending:'核对 '+p.code,active:p.online?'在线':'离线'}
+ row.append(' · '+label[p.status]+' · '+new Date(p.expires).toLocaleTimeString()+' 到期')
+ if(p.status==='pending')btn(row,'批准',()=>act('approve',{id:p.id,code:p.code})).className='gold'
+ if(p.invite)btn(row,'复制邀请码',async()=>{try{await navigator.clipboard.writeText(p.invite);warn('已复制')}catch{$('copybox').value=p.invite;show('copybox',true);$('copybox').select()}})
+ btn(row,'撤销',()=>{if(confirm('撤销 '+p.name+' 的席位？'))act('revoke',{id:p.id})});$('list').append(row)}
+ }
+ }catch(e){warn(e.message)}finally{loading=false}
+}
+async function act(path,b){try{await api(path,b);await refresh();return true}catch(e){warn(e.message)}}
+document.querySelectorAll('[data-host]').forEach(e=>e.hidden=true)
+click('join',async()=>{
+ if(loading)return
+ loading=true
+ token=$('code').value.trim();$('code').value=''
+ try{
+ const claim=await api('claim')
+ token=claim.session;sessionStorage.setItem('seat',token)
+ }catch(e){warn(e.message);token=''}
+ finally{loading=false}
+ refresh()
+})
+async function leave(){if(!s?.admin)try{await api('leave')}catch{}logout()}
+click('exit',leave);click('cancel',leave)
+click('all',()=>{selection=new Set(s.rule.bag.keys());dice()});click('clear',()=>{selection.clear();dice()})
+click('roll',async()=>{chat=false;feed();await act('roll',{version:s.version,ids:[...selection]})})
+click('history',()=>{chat=false;feed()});click('chat',()=>{chat=true;feed()})
+click('send',async()=>{if(await act('send',{text:$('msg').value})){$('msg').value='';warn('已提交到群')}})
+click('manage',()=>$('people').showModal());click('invite',async()=>{if(await act('invite',{name:$('nickname').value.trim(),access:+$('access').value}))$('nickname').value=''})
+click('prev',()=>act('page',{index:s.index-1}));click('next',()=>act('page',{index:s.index+1}))
+click('full',()=>$('stage').requestFullscreen())
+onkeydown=e=>{if(s?.admin&&!document.querySelector('dialog[open]')&&!['INPUT','TEXTAREA'].includes(e.target.tagName)){if(e.key==='ArrowLeft')$('prev').click();if(e.key==='ArrowRight')$('next').click()}}
+click('upload',()=>$('files').click())
+$('files').onchange=async e=>{
+ const files=Array.from(e.target.files).sort((a,b)=>a.name.localeCompare(b.name,'zh',{numeric:true}));e.target.value=''
+ if(!files.length)return
+ if(files.length>100||files.reduce((a,x)=>a+x.size,0)>35*1024*1024)return warn('最多 100 张，共 35 MB')
+ try{const slides=await Promise.all(files.map(f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(f)})));await act('deck',{slides})}catch{warn('读取图片失败')}
+}
+const edit=r=>$('json').value=JSON.stringify(r,null,2)
+click('config',()=>{edit(s.source);$('presets').replaceChildren();s.presets.forEach(r=>btn($('presets'),r.name,()=>edit(r)));$('editor').showModal()})
+click('import',()=>$('rf').click());$('rf').onchange=async e=>{if(e.target.files.length)$('json').value=await e.target.files[0].text();e.target.value=''}
+click('apply',async()=>{try{if(await act('rule',{rule:JSON.parse($('json').value)}))$('editor').close()}catch{warn('JSON 格式有误')}})
+refresh();setInterval(refresh,1000)
+</script></html>

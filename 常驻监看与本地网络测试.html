@@ -1,0 +1,10 @@
+<!doctype html><html lang=zh><meta charset=utf-8><title>幻梦境 · 宇14 · 常驻监看与本地网络测试</title>
+<style>body{margin:3vw;background:#071321;color:#dde7ed;font:16px/1.65 system-ui}header{color:#78cbee;letter-spacing:3px}button{color:#bcdeed;background:#112738;border:1px solid #406888;padding:9px 16px;margin:3px;font:inherit;cursor:pointer}button.on,h1{color:#ffaf69}button.on{border-color:currentColor}section{display:grid;grid-template-columns:1fr 1fr;gap:12px}img{width:100%}a{color:#85ecda}small{color:#91b9c6}</style>
+<header>幻梦境　 /　 母舰 1E　 /　 宇普西龙 14 号站</header><h1>食堂 · 常驻监看与本地网络测试</h1>
+<p>0.19　主持台、临时展示与素材库可对照两席状态。「已回复」来自该次展示的私回。网络故障在另一个副本上注入。</p><nav></nav><p id=msg></p><section><div id=left></div><div id=right></div></section>
+<p>画面按事件配对，采样时间不同。点图看原始截图。预登录后，各席位只看自己画面，用键鼠操作。独立监督复核截图和动作。</p>
+<small>临时反向代理仅监听本机，已关闭。对林岚的同步请求加 650 毫秒延迟，分别中断首次取图和回执，挂起一次轮询，再断流约 8 秒。方屿直连。未测真正跨网、带宽限制和公网安全。</small>
+<script>const names={DM:'主持人',PL:'林岚',PL2:'方屿'}
+function show(box,[v,r,n]){if(v===0){box.innerHTML='独立网络测试 · '+r+'<a target=_blank href=work/qa19/'+n+'.png><img src=work/qa19/'+n+'.png></a>';return}const url='work/v'+v+'/'+r+'/'+r+n+'.png'
+box.innerHTML=(v===181?'0.18.1':'0.'+v)+'　'+names[r]+'　#'+n+'<a target="_blank" href="'+url+'"><img src="'+url+'"></a>'}
+for(const [t,a,b,m] of [["调图窗",[19,"DM",5],[19,"PL2",6],"两席公映虎斑猫。方屿正在播放，林岚未启用。"],["素材库内监看",[19,"DM",7],[19,"DM",8],"保持素材库打开。林岚从已加载变为已回复，方屿仍看到猫。"],["定向与私回",[19,"PL",7],[19,"PL2",9],"林岚看见蓝带并私回，方屿没有看到这条消息。"],["撤回",[19,"DM",9],[19,"DM",11],"临时展示撤回后，两席回到公映。"],["网络中断与恢复",[0,"断流时","cut"],[0,"重连后","rejoin"],"另库脚本测试。林岚断流时回报过期、声音未知。断流中撤回展示，重连后两席恢复蓝带。"]]){const x=document.createElement('button');x.textContent=t;x.onclick=()=>{document.querySelectorAll('button').forEach(y=>y.className='');x.className='on';document.getElementById('msg').textContent=m;show(document.getElementById('left'),a);show(document.getElementById('right'),b)};document.querySelector('nav').append(x)}document.querySelectorAll('button')[1].click()</script>

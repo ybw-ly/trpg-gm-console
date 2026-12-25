@@ -1,0 +1,93 @@
+{
+  "title": "沉潮修道院 · 地下二层",
+  "current": "sun",
+  "known": [
+    "gate",
+    "shaft",
+    "sun"
+  ],
+  "nodes": [
+    {
+      "id": "gate",
+      "name": "入口",
+      "x": 84,
+      "y": 290
+    },
+    {
+      "id": "shaft",
+      "name": "梯井",
+      "x": 242,
+      "y": 290
+    },
+    {
+      "id": "sun",
+      "name": "日轮门",
+      "x": 242,
+      "y": 166
+    },
+    {
+      "id": "well",
+      "name": "沉井",
+      "x": 95,
+      "y": 119
+    },
+    {
+      "id": "crypt",
+      "name": "水牢",
+      "x": 424,
+      "y": 290
+    },
+    {
+      "id": "hall",
+      "name": "潮下回廊",
+      "x": 404,
+      "y": 121
+    },
+    {
+      "id": "altar",
+      "name": "祭坛",
+      "x": 552,
+      "y": 65
+    },
+    {
+      "id": "hatch",
+      "name": "暗梯",
+      "x": 548,
+      "y": 201
+    }
+  ],
+  "edges": [
+    [
+      "gate",
+      "shaft"
+    ],
+    [
+      "shaft",
+      "sun"
+    ],
+    [
+      "sun",
+      "well"
+    ],
+    [
+      "shaft",
+      "crypt"
+    ],
+    [
+      "sun",
+      "hall"
+    ],
+    [
+      "hall",
+      "altar"
+    ],
+    [
+      "hall",
+      "hatch"
+    ],
+    [
+      "hatch",
+      "crypt"
+    ]
+  ]
+}

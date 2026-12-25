@@ -1,0 +1,37 @@
+{
+  "title": "旧馆一层",
+  "current": "hall",
+  "known": [
+    "hall"
+  ],
+  "nodes": [
+    {
+      "id": "hall",
+      "name": "门厅",
+      "x": 100,
+      "y": 180
+    },
+    {
+      "id": "desk",
+      "name": "值班室",
+      "x": 310,
+      "y": 180
+    },
+    {
+      "id": "store",
+      "name": "库房",
+      "x": 510,
+      "y": 90
+    }
+  ],
+  "edges": [
+    [
+      "hall",
+      "desk"
+    ],
+    [
+      "desk",
+      "store"
+    ]
+  ]
+}

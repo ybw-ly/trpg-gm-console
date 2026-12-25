@@ -1,0 +1,16 @@
+<!doctype html><html lang=zh><meta charset=utf-8><title>幻梦境 · 宇14 · 时钟快点与回执测试</title>
+<style>body{margin:3vw;background:#071321;color:#dde7ed;font:16px/1.65 system-ui}header{color:#78cbee;letter-spacing:3px}button{color:#bcdeed;background:#112738;border:1px solid #406888;padding:9px 16px;margin:3px;font:inherit;cursor:pointer}button.on,h1{color:#ffaf69}button.on{border-color:currentColor}section{display:grid;grid-template-columns:1fr 1fr;gap:12px}img{width:100%}a{color:#85ecda}small{color:#91b9c6}</style>
+<header>幻梦境　 /　 母舰 1E　 /　 宇普西龙 14 号站</header><h1>食堂 · 时钟快点与回执测试</h1>
+<p>0.22　打开时钟后可立即操作。独立网络测试使用六项日程，三席现场排演使用两项。</p><table style="width:100%;text-align:left;line-height:1.85"><tr><th>独立浏览器测试</th><th>提交次数</th><th>结果</th></tr>
+<tr><td>0.21 开窗后 159 ms 点击</td><td>0</td><td>停在 00:00</td></tr>
+<tr><td>0.22 开窗后 148 ms 点击</td><td>1</td><td>到 00:05</td></tr>
+<tr><td>双击下一事件</td><td>1</td><td>到 00:10</td></tr>
+<tr><td>回执慢 850 ms，重复点击并重新开窗</td><td>1</td><td>到 00:15</td></tr>
+<tr><td>服务端已执行，回执中断</td><td>1</td><td>核对到 00:20，不自动重发</td></tr>
+<tr><td>请求中断，未送达</td><td>1 次尝试</td><td>仍为 00:20，手动按 Enter 后到 00:25</td></tr></table><nav></nav><p id=msg></p><section><div id=left></div><div id=right></div></section>
+<p>画面按事件配对，采样时间不同。点图看原始截图。预登录后，各席位只看自己画面，用键鼠操作。独立监督复核截图和动作。</p>
+<small>本机隔离排演，实际音频输出和公网环境未测。临时本地代理已退出。</small>
+<script>const names={DM:'主持人',PL:'林岚',PL2:'方屿'}
+function show(box,[v,r,n]){if(v===0){box.innerHTML='独立网络测试 · '+r+'<a target=_blank href=work/qa22/'+n+'.png><img src=work/qa22/'+n+'.png></a>';return}const url='work/v'+v+'/'+r+'/'+r+n+'.png'
+box.innerHTML=(v===181?'0.18.1':'0.'+v)+'　'+names[r]+'　#'+n+'<a target="_blank" href="'+url+'"><img src="'+url+'"></a>'}
+for(const [t,a,b,m] of [["修复前后",[0,"0.21 漏点","old"],[0,"0.22 首次点击","fast"],"代理测试。修复前仍在 00:00，修复后推进至 00:05。"],["双击与防跳幕",[22,"DM",6],[22,"PL",4],"现场 DM 快速开窗后连续点击两次。时钟停在 00:05，00:10 的事件仍在等待。"],["玩家对照",[22,"PL",5],[22,"PL2",6],"两席都见虎斑猫。林岚未启用声音，方屿的配乐正在播放。"],["快速开窗推进并关闭",[22,"DM",9],[22,"PL2",11],"第 10 分钟只触发一次，恢复磁带并停止配乐。"],["提交与核对",[0,"慢回执","pending"],[0,"已提交但回执丢失","lost"],"独立网络脚本。回执中断后自动核对时间，不重发操作。"]]){const x=document.createElement('button');x.textContent=t;x.onclick=()=>{document.querySelectorAll('button').forEach(y=>y.className='');x.className='on';document.getElementById('msg').textContent=m;show(document.getElementById('left'),a);show(document.getElementById('right'),b)};document.querySelector('nav').append(x)}document.querySelectorAll('button')[1].click()</script>

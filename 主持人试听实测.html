@@ -1,0 +1,10 @@
+<!doctype html><html lang=zh><meta charset=utf-8><title>幻梦境 · 宇14 · 主持人试听</title>
+<style>body{margin:3vw;background:#071321;color:#dde7ed;font:16px/1.65 system-ui}header{color:#78cbee;letter-spacing:3px}button{color:#bcdeed;background:#112738;border:1px solid #406888;padding:9px 16px;margin:3px;font:inherit;cursor:pointer}button.on,h1{color:#ffaf69}button.on{border-color:currentColor}section{display:grid;grid-template-columns:1fr 1fr;gap:12px}img{width:100%}a{color:#85ecda}small{color:#91b9c6}</style>
+<header>幻梦境　 /　 母舰 1E　 /　 宇普西龙 14 号站</header><h1>食堂 · 主持人试听</h1>
+<p>母舰 1E　·　试听与公映分开，切换曲目或关窗即停止。点图可看完整界面。</p><nav></nav><p id=msg></p><section><div id=left></div><div id=right></div></section>
+<p>画面按事件配对，采样时间不同。点图看原始截图。预登录后，各席位只看自己画面，用键鼠操作。独立监督复核截图和动作。</p>
+<small>0.13 → 0.13.1　｜　两轮 106 组现场截图和操作。脚本另测独立音量、权限、延迟关窗、试听时长上限、公映播放进度。未测试实际扬声器和公网延迟。</small>
+<script>const names={DM:'主持人',PL:'林岚',PL2:'方屿'}
+function show(box,[v,r,n]){const url='work/v'+v+'/'+r+'/'+r+n+'.png'
+box.innerHTML='0.'+(v===13?'13':'13.1')+'　'+names[r]+'　#'+n+'<a target="_blank" href="'+url+'"><img src="'+url+'"></a>'}
+for(const [t,a,b,m] of [["缺失与补选",[13,"DM",3],[13,"DM",6],"旧日程丢失敲门声，试听按钮不可用。主持人指定本团的舱门三响。"],["试听与停止",[13,"DM",4],[13,"DM",5],"日程库中试听站内循环，再手动停止。试听使用独立音量。"],["试听音效",[13,"DM",7],[13,"DM",8],"两秒的舱门三响播放结束。此时还没有把事件排进时钟。"],["公映前后",[13,"PL2",0],[13,"PL2",12],"第 5 分钟场景变量从蓝色磁带切到虎斑猫，站内循环开始播放。"],["时钟试听中断",[13,"DM",16],[13,"DM",18],"时钟内点击试听，关窗后重开提示本机试听已停止。公映时钟保持第 5 分钟。"],["旧版关闭键移位",[13,"PL",12],[13,"PL",13],"林岚开着调音窗等待停播。旧版内容缩短后重新居中，导致第一次点击关闭落空。"],["固定窗口顶部",[131,"PL2",11],[131,"PL2",14],"方屿在第 5 分钟打开调音窗。第 10 分钟配乐结束，进度条收起，关闭按钮保持原位。"],["原位关闭",[131,"PL",8],[131,"PL2",15],"两名玩家按原坐标各点击一次，均回到蓝色磁带画面。"]]){const x=document.createElement('button');x.textContent=t;x.onclick=()=>{document.querySelectorAll('button').forEach(y=>y.className='');x.className='on';document.getElementById('msg').textContent=m;show(document.getElementById('left'),a);show(document.getElementById('right'),b)};document.querySelector('nav').append(x)}document.querySelectorAll('button')[1].click()</script>

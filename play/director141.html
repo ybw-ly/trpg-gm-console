@@ -1,0 +1,1474 @@
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>幻梦境 · 双层放映台</title>
+<style>
+*{box-sizing:border-box}body{background:#0c1518;color:#ede5cf;font:15px/1.55 "Microsoft YaHei",sans-serif;margin:auto;max-width:1660px;padding:0 2vw 16px;--gold:#f1cb87;--green:#96dac4;--line:#514c3b}button,input,textarea,select{font:inherit;color:inherit;background:#101b1e;border:1px solid #495550;padding:6px 10px;border-radius:3px;min-width:0}button{background:linear-gradient(#263739,#18272a);cursor:pointer}button:hover,.current{color:var(--gold);border-color:#ceab6b}button:disabled{opacity:.5;cursor:default}button.gold{background:#e9bc73;color:#241d14;font-weight:bold;border:1px solid #ffdea4}.row,header,nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px}header{min-height:64px}header strong{font:bold 24px SimSun;letter-spacing:4px;color:var(--gold)}header i,.pill{font:14px Georgia,serif;border:1px solid #937444;padding:4px 9px;color:var(--gold)}small,label,.muted{font-size:13px;color:#a4b8b4}em{color:var(--green);font-style:normal}.grow{flex:1}h2{font:bold 18px SimSun;margin:0;color:var(--gold);letter-spacing:1px}main{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:14px}section,dialog{background:#162326;border:1px solid #746040;padding:14px;box-shadow:inset 0 0 0 3px #0d181b;color:inherit}section+section{margin-top:12px}#frame{aspect-ratio:2.067;position:relative;overflow:hidden;background:#081113;isolation:isolate;touch-action:none}#bg,#layers{position:absolute;inset:0;width:100%;height:100%}#bg{object-fit:contain}#bg.built{height:auto}#layers img{position:absolute;transform:translate(-50%,-50%);user-select:none;cursor:pointer;-webkit-user-drag:none}#layers img.chosen{outline:1px dashed #ffe2a78c;cursor:move}#sceneLabel,#live{position:absolute;top:12px;padding:6px 12px;pointer-events:none;background:#0a161cdb}#sceneLabel{left:12px;border-left:2px solid #e6c177;font-family:SimSun;font-size:17px}#live{right:12px;color:var(--green);font-size:13px}#desc{padding-top:10px;font:17px/1.55 SimSun;white-space:pre-wrap;overflow-wrap:anywhere}#lower{display:grid;grid-template-columns:1.28fr 1fr;gap:12px;margin-top:12px}#lower section{margin:0}#types{margin-left:auto}#types button{padding:3px 9px;font-size:14px}.dice{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:12px 0}.dice button{height:51px;padding:0;font:bold 17px Georgia}.dice button.used{color:var(--gold);border-color:#ae894f}.dice small{font:12px/1.4 system-ui;display:block}.dice button:hover{transform:translateY(-2px)}#formula{font-weight:bold;letter-spacing:.6px;color:var(--gold)}input[type=number]{width:61px}input[type=range]{width:125px;accent-color:#e7bd78}#feed{height:120px;overflow:auto;margin:8px 0;overflow-wrap:anywhere}article{border-bottom:1px solid #334444;padding:5px 0;font-size:14px}article b{color:var(--green)}#sendtext{width:90px}textarea{width:100%;resize:vertical;display:block;margin-top:6px}hr{border:0;border-top:1px solid #41504a;margin:12px 0}#objs{max-height:135px;overflow:auto;margin:7px 0}#objs .row{margin:5px 0}#objs button{padding:5px 9px}#objs .grow{text-align:left}#steps{max-width:100%;width:100%;margin:10px 0}.top{margin-bottom:10px}#portrait{display:flex;gap:14px;align-items:center}#face{width:81px;height:81px;background-size:600% auto;background-position:0 98%;outline:1px solid #ad8955}#info{display:grid;gap:9px;margin:14px 0}.track{background:#0a1519;height:6px;margin-top:4px}.track span{display:block;height:100%}.stat{display:flex;justify-content:space-between}.map{width:100%;background:#0e191b;max-height:175px;margin:8px 0 2px}dialog{width:min(480px,96%)}dialog::backdrop{background:#071012ba}#notice{position:fixed;top:12px;pointer-events:none;left:50%;transform:translateX(-50%);background:#ffe2ac;color:#142324;padding:10px 20px;z-index:9}#toolbar{margin:8px 0}.max{width:100%}#start{margin-top:10vh;text-align:center}body:not(.dm) .dmOnly,body.dm .plOnly,[hidden]{display:none!important}#cocControls{margin:12px 0}#cocControls label{display:flex;align-items:center;gap:6px}#cocControls select{max-width:145px}#summary{margin:6px 0;color:var(--green)}
+@media(max-width:1210px){main{grid-template-columns:minmax(0,1fr) 295px}#lower{grid-template-columns:1fr}#feed{height:108px}}
+@media(max-width:850px){main{grid-template-columns:1fr}header{padding:10px 0}.dice button{font-size:15px}#sceneLabel,#live{font-size:12px;top:5px;padding:3px 5px}section{padding:10px}header strong{font-size:20px}#desc{font-size:15px}.row{gap:6px}}
+</style>
+<style>
+#time9{width:min(610px,94vw);box-sizing:border-box;max-height:90vh;overflow:auto}
+body.dm #time9{margin:min(16vh,145px) auto 0;height:min(720px,81vh)}#time9 h2{margin:0}#time9 input,#time9 select{max-width:100%;box-sizing:border-box}
+#time9 input[type=number]{width:84px}#time9 .row{margin:9px 0}
+#time9 article{border-left:2px solid var(--green);padding:6px 10px;margin:6px 0;overflow-wrap:anywhere}
+#time9 b{color:var(--green)}#clock9{font-variant-numeric:tabular-nums;color:var(--green)}
+#queue9,#past9{max-height:24vh;overflow:auto}
+</style>
+<dialog id=plans10 style="width:min(550px,94vw);max-height:88vh;overflow:auto;box-sizing:border-box">
+<div class=row><h2 class=grow>本团日程库</h2><button onclick="el('plans10').close()">关闭</button></div>
+<small>保存当前待触发列表的剩余时间。日程独立于团存档，载入后从现在起算。</small>
+<div class=row style="margin:12px 0"><input id=title10 class=grow placeholder="新模板名" maxlength=40 style="min-width:110px;width:110px"><button id=copy12 class=gold onclick="manage10('copy')">另存本团模板</button><button onclick="manage10('save')">保存全部待办</button></div><small id=summary12></small>
+<div class=row><select class=grow id=list10 onchange="show10()"></select><button onclick="el('input10').click()">打开文件</button><input type=file accept=".json" hidden id=input10></div>
+<div class=bar13><label>仅本机试听 <input class=gain13 type=range min=0 max=100 value=25 aria-label="试听音量"></label><span id=plansPreview13 role=status>最长 15 秒 · 不改变公映</span></div><div id=details10 style="margin:12px 0;max-height:32vh;overflow:auto;overflow-wrap:anywhere"></div>
+<small>优先按文件指纹匹配，旧版按名称匹配。请核对个人事件的接收人。导出文件含主持人信息。</small>
+<p id=status10 role=status style="color:#ffb570"></p>
+<div class=row><button id=del10 onclick="manage10('remove')">移除模板</button><button onclick="download10()">导出 JSON</button><button class="gold grow" id=apply10 onclick="manage10('apply')">排入当前时钟</button></div>
+</dialog>
+<style>.bar13{display:flex;align-items:center;gap:10px;margin:6px 0;color:var(--green);font-size:13px}.bar13 label,.try13{flex:none;white-space:nowrap}.bar13 input{width:72px;vertical-align:middle}.bar13 span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.try13{padding:4px 7px;font-size:13px}#time9 .pair13{display:flex;gap:5px;flex:1;min-width:138px}.pair13 select{width:0;min-width:0}</style><dialog id=time9>
+<div class=row><h2 class=grow id=timeTitle9></h2><button onclick="el('time9').close()">关闭</button></div>
+<div id=host9 hidden>
+<div class=row><button onclick="clockAct('advance',1)">+1 分</button><button onclick="clockAct('advance',10)">+10 分</button><button onclick="clockAct('advance',60)">+1 小时</button><button class=grow id=next9>到下一事件</button></div>
+<div class=row><label>分钟 <input type=number id=delay9 min=1 max=43200 value=5></label><button onclick="clockAct('advance',+val('delay9'))">推进</button><select id=scope9 class=grow aria-label="接收人"></select></div>
+<div class=row><input id=text9 class=grow maxlength=160 placeholder="到时显示的事件或提醒"><button class=gold onclick="clockAct('schedule',+val('delay9'))">安排事件</button></div>
+<div class=row><button onclick="openPlans10()">日程库</button><div class=pair13><select aria-label="事件音轨" id=track10 class=grow><option value="">保持现有声音</option></select></div><div class=pair13><select aria-label="单次音效" id=fx11 class=grow><option value="">无单次音效</option></select></div></div><div class=bar13><label>仅本机试听 <input class=gain13 type=range min=0 max=100 value=25 aria-label="试听音量"></label><span id=clockPreview13 role=status>最长 15 秒 · 不改变公映</span></div><small>音轨仅限全团或公映事件。公映聚焦只显示所选变量，并用事件正文替换旁白。私映不变。重新公映后，旧聚焦将跳过。</small>
+<p id=err9 role=status style="color:#ffbc76"></p><hr>
+<b>待触发 · 主持人可见</b><div id=queue9></div><hr>
+</div>
+<b>近期事件</b><div id=past9></div><small>由主持人推进游戏时间。完整记录见桌面实录。</small>
+</dialog><dialog id=resume8 style="width:min(450px,92vw);box-sizing:border-box;max-height:90vh;overflow:auto">
+<form id=restore8 autocomplete=off>
+<h2 id=head8></h2><p id=role8></p>
+<small id=tip8></small>
+<p id=oldRow8><label>续接口令<input class=max id=old8 type=password autocomplete=off maxlength=128></label></p>
+<div id=newRows8>
+<p><label>新口令 · 12–128 字符<input class=max id=new8 type=password autocomplete=new-password maxlength=128></label></p>
+<p><label>再次输入<input class=max id=repeat8 type=password autocomplete=new-password maxlength=128></label></p>
+<small>请自行保管，不要使用其他账号的密码。遗忘后无法用同名新席位找回。只在可信的本机或 HTTPS 页面输入。</small></div>
+<p id=message8 role=alert style="color:#ffb270"></p>
+<div class=row><button type=button id=cancel8>取消</button><button class="gold grow" id=submit8></button></div>
+</form></dialog><div id=start>正在连接放映台…</div><div id=app hidden>
+<header><canvas class=pixel id=landscape width=144 height=34 style="width:112px;height:30px"></canvas><strong>幻梦境</strong><i id=role></i><span id=who></span><span id=unitName></span><small id=themeLabel></small><small id=status>连接中</small><span class=grow></span><button id=ready11 onclick="toggleSound();soundLabel()">启用声音</button><div id=musicbar class=row hidden><span id=songName class=grow></span><small id=pulse10></small><audio id=song loop preload=auto></audio><button id=enable onclick="toggleSound()">启用声音</button></div><button id=mixer11 onclick="el('mix101').showModal()">调音</button><button class="dmOnly gold" id=libKey onclick="openLibrary()">▦ 团素材库</button><button class=dmOnly id=skinKey onclick="themes()">像素主题</button><button onclick="location.assign('/')">房间与邀请</button><button onclick="el('frame').requestFullscreen()">全屏场景</button></header>
+<dialog id=mix101 style="box-sizing:border-box;width:min(380px,92vw);margin:max(8px,calc(50dvh - 160px)) auto 0;max-height:calc(100dvh - 16px);overflow:auto"><div class=row><h2 class=grow>音频控制</h2><button onclick="el('mix101').close()">关闭</button></div>
+<div id=recent11 aria-live=polite style="overflow-wrap:anywhere;color:var(--gold)"></div><p id=mixTitle></p><div class=row><label>音量 <input type=range min=0 max=100 value=45 oninput="player.volume=this.value/100"></label></div><div id=transport11 class=row><label>房间进度 <input id=seek type=range min=0 max=1000 value=0 aria-label="曲目进度"></label><button id=pauseSong class=dmOnly>暂停</button><button class=dmOnly onclick="controlSong(null)">停止</button></div><p><small>音量和静音只影响本机。主持人控制房间进度与暂停。</small></p></dialog>
+<style>
+@media(min-width:1051px) and (max-width:1380px){body.dm header #landscape{display:none}}
+header #musicbar{flex:0 1 auto;min-width:0;padding:3px 7px;margin:0;gap:6px}
+#songName{max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:auto;font-size:13px}
+#pulse10{min-width:78px;text-align:center;font-size:12px}
+#musicbar button{font-size:13px}
+#mix101 label{display:flex;align-items:center;gap:12px;width:100%}#mix101 input{flex:1}
+@media(min-width:900px) and (max-width:1440px){header:has(#musicbar:not([hidden])) :is(#landscape,#unitName,#themeLabel){display:none}body.dm header:has(#musicbar:not([hidden])) #status{display:none}}
+@media(max-width:1050px){header #musicbar{order:10;flex-basis:100%;justify-content:space-between}#songName{max-width:95px}}
+</style>
+<style>#dispatch{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:6px 0;padding:8px 12px}#dispatch.private{border-color:var(--gold)}#seatInfo{flex:1;min-width:160px;display:flex;gap:6px;flex-wrap:wrap}#seatInfo button{font-size:13px;padding:5px 8px}#audience{max-width:160px}#dispatch label{color:var(--gold)}#targetWarn{font-size:13px;color:var(--green)}</style>
+<style>
+@media(min-width:851px) and (max-height:960px){
+body.dm #dispatch{margin:0 0 4px;padding:3px 8px}
+body.dm header{padding:2px 0}body.dm #positionBar{margin-bottom:4px}
+body.dm main section{padding:9px}body.dm #lower{margin-top:6px}
+body.dm aside hr{margin:6px 0}
+body.dm #lower #feed{min-height:0}
+body.dm #console3{margin-bottom:3px}
+body.dm #dispatch #seatInfo{flex-wrap:nowrap;overflow:auto}
+body.dm #seatInfo button{max-width:225px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex-shrink:0}
+body.dm #prose,body.dm #note{min-height:54px;height:54px}
+body.dm #dispatch button{padding:4px 8px}
+}
+</style><section class=dmOnly id=dispatch><label>操作对象 <select id=audience onchange="selectSeat(this.value)"></select></label><div id=seatInfo></div><button id=unlens hidden onclick="rejoin(true)">恢复公映</button><button id=rejoin hidden onclick="rejoin(false)">归队</button></section>
+<div id=positionBar><span id=location3></span><button id=clock9 onclick="openTime()">游戏时间</button><button class=plOnly id=resumeBtn onclick="openResume()">角色续接</button><button id=inv6 onclick="openBag()">背包</button><button id=dir3 onclick="openAtlas()">地图导演台</button><button onclick="openLog()">桌面实录</button><button class=dmOnly onclick="saveSlot('list')">团存档</button></div>
+<style>#checks{margin-top:8px}body:not(.dm) #checks{margin-top:0}#checks .row{flex-wrap:wrap}#checks h2{font-size:15px}
+@media(max-width:850px){body:not(.dm) #checks{position:fixed;top:5px;left:3vw;width:94vw;z-index:11}}
+#checks{padding:10px 14px;margin-bottom:10px;border-color:var(--gold);max-height:29vh;overflow:auto}#checkList>div{padding:7px 0;border-top:1px solid var(--rim);overflow-wrap:anywhere}#checkList>div:first-child{border:0}#checkList span{min-width:110px;flex:1}#checkList b{color:var(--green)}#askBox{border-top:1px solid var(--rim);padding-top:12px;margin-top:12px}#askBox input{min-width:0;width:145px}#dest{max-width:145px}#askBox small{display:block;margin-top:6px}#checks button{padding:5px 9px}</style>
+<section id=checks hidden><div class=row><h2 class=grow id=checkTitle>检定</h2><button class=dmOnly onclick="reqAction('clear')">收起已投</button></div><div id=checkList></div></section><main><div><section><div id=frame><div id=plane><img id=bg alt=""><div id=layers></div><span id=sceneLabel></span><span id=live></span></div></div><div id=desc></div></section>
+<dialog id=roll141 style="width:min(495px,95vw);box-sizing:border-box;max-height:88vh;overflow:auto;padding:0"><style>#roll141 #checks,#roll141 #toss{display:none}#roll141 #issue{color:var(--gold)}#roll141 #source14{padding-bottom:10px;color:var(--green)}#roll141 .row{flex-wrap:wrap}</style></dialog><div id=lower><section id=dice141>
+<div class=row><h2>掷骰盘</h2><div id=types><button class=current id=free onclick="mode('free')">自由组合</button> <button id=coc onclick="mode('coc')">COC 检定</button> <button id=mother onclick="mode('mother')">母舰</button></div></div>
+<div id=motherPool hidden style="margin:12px 0"><div class=row><label>属性 / 豁免 <input id=motherBase type=number min=1 max=100 value=35></label><select id=training><option value=0>无技能</option><option value=10 selected>受训 +10</option><option value=15>专家 +15</option><option value=20>大师 +20</option></select><select id=edge><option value=0>标准</option><option value=1>优势</option><option value=-1>劣势</option></select></div><small>00–99 · 严格小于目标　双数关键　90 以上失败</small></div><div id=poolBox><div class=dice id=dice></div>
+<div class=row><span class=grow id=formula></span><button onclick="pool.pop();dice()">撤一颗</button><button onclick="pool=[];el('mod').value=0;dice()">清空</button></div></div>
+<div id=cocControls hidden><div class=row><label>技能<input type=number id=skill min=1 max=99 value=65></label><select id=difficulty><option>普通</option><option selected>困难</option><option>极难</option></select><select id=bonus><option value=2>奖励 × 2</option><option value=1 selected>奖励 × 1</option><option value=0>标准</option><option value=-1>惩罚 × 1</option><option value=-2>惩罚 × 2</option></select></div><div id=summary></div></div>
+<div class=row style="margin-top:12px"><label id=modlabel>修正 <input type=number value=2 id=mod min=-999 max=999></label><label class=dmOnly><input type=checkbox id=secret> 暗投</label><span class=grow></span><button class=gold id=toss onclick="toss()">组合掷骰</button></div>
+<div class=dmOnly id=askBox><div id=link14 hidden style="overflow-wrap:anywhere"><small id=source14></small><button onclick="link14(null)">取消关联</button></div><div class=row><select id=dest aria-label="检定对象"></select><input id=whyRoll class=grow placeholder="检定目的，如关闭舱门" maxlength=60><button id=issue onclick="askRoll()">发起检定</button></div><small id=askHelp>沿用上方骰盘参数。暗投时仅主持人看点数，压力仍公开。</small></div>
+</section>
+<section><div class=row><h2>桌面记录</h2><span class=grow></span><button onclick="openLog()">展开 ↗</button></div><div style="height:195px;display:flex;flex-direction:column"><div id=pin hidden style="max-height:76px;flex-shrink:0"></div><div id=feed style="min-height:0;flex:1"></div></div><form class=row id=send><button type=button id=drop14 hidden onclick="drop14()">行动 ×</button><input id=sendtext class=grow maxlength=120 placeholder="描述你的行动…" required><button>发送</button></form></section></div></div>
+<aside class=dmOnly><section>
+<div class=row><h2>场景放映</h2><span class=grow></span><button onclick="newScene()">＋ 新幕</button></div>
+<div class=row id=console3><button onclick="openAtlas()">按地点选幕</button><button onclick="gotoParty()">回到队伍</button></div><select id=steps></select><input class=max id=title maxlength=50 placeholder="地点名称">
+<hr><div class=row><h2 class=grow>Ⅰ　背景层</h2><button onclick="pick('bg')">换背景</button></div><small>单张底图 · 固定在最底部</small>
+<hr><div class=row><h2 class=grow>Ⅱ　变量层</h2><button onclick="pick('obj')">＋ 图片</button></div>
+<input id=file hidden type=file accept="image/png,image/webp,image/jpeg"><div id=objs></div>
+<details><summary>物品离场旁白</summary><textarea id=afterTake maxlength=600 placeholder="可见物品被取走时替换原旁白，放回后自动恢复" oninput="draft.afterTake=this.value;mark()"></textarea></details><div class=row id=toolbar><label>大小 <input id=size type=range min=5 max=100></label><span id=pct></span><button onclick="front()">置顶</button></div>
+<small>拖动调整位置。支持透明立绘、物品与特效。</small><hr>
+<label>镜头所属地点　<select id=nodeLink></select></label><label>公开旁白<textarea rows=2 id=prose maxlength=500></textarea></label>
+<label>仅 DM 可见<textarea rows=2 id=note maxlength=500></textarea></label>
+<div class=row style="margin-top:12px"><button onclick="discard()">还原</button><button id=prepare onclick="publish(true)">仅保存</button><button class="grow gold" id=publish onclick="publish()">放映给玩家</button></div>
+</section></aside>
+<aside class=plOnly><section>
+<div id=portrait><div id=face></div><div class=grow><h2 id=name></h2><small>调查员 · 示例人物卡</small><br><em><span id=personalState>待同步</span></em></div></div>
+<div id=info></div><div class=row><button class=grow onclick="detail(0)">人物卡</button><button class=grow onclick="detail(1)">物品栏</button><button class=grow onclick="detail(2)">手记</button></div>
+<hr><button class=max onclick="openAtlas()">打开节点地图　↗</button>
+<hr><h2>场中可见</h2><div id=targets class=row style="margin:10px 0"></div><small>选中目标填写行动，再发给主持人。</small>
+</section></aside></main><section id=teamBlock style="margin-top:12px"><div class=row><h2 class=grow>队伍状态</h2><small>全团可见 · 生命与公开状态</small></div><div id=teamRows></div></section><style>
+#satchel{position:fixed;bottom:20px;right:22px;z-index:12;display:flex;flex-direction:column;align-items:flex-end;gap:9px}
+#bagKey{border-radius:50%;width:68px;height:68px;padding:5px;border:2px solid #d7ac56;box-shadow:0 0 0 4px #111b1a,0 4px 20px #000b;background:radial-gradient(#4e4232,#171c1a)}
+#bagKey:hover{transform:translateY(-2px)}#pockets{display:grid;gap:6px;justify-items:end}
+#pockets button{background:#172727;border-color:#b59862;box-shadow:0 4px 14px #0008;padding:8px 14px}
+#atlas{position:fixed;z-index:15;top:11vh;left:6vw;width:min(655px,92vw);height:min(535px,82vh);min-width:min(321px,96vw);min-height:min(336px,85vh);max-width:98vw;max-height:96vh;resize:both;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 12px 60px #000b,inset 0 0 0 3px #0c1414;background:#111e21;border:1px solid #c7a368;padding:10px;gap:7px}
+#grip{cursor:move;touch-action:none;user-select:none;min-height:35px;flex-wrap:nowrap}#grip h2{white-space:nowrap;font-size:16px;text-overflow:ellipsis;overflow:hidden}
+#carto{width:100%;flex:1;min-height:90px;background:#101d22;display:block;cursor:grab;touch-action:none}
+#carto text{pointer-events:none;font:15px 'Microsoft YaHei';paint-order:stroke;stroke:#0d1819;stroke-width:4;fill:#e9ddbf}
+#carto g[data-node]{cursor:pointer}#carto g[data-node]:hover circle{stroke:white;stroke-width:3}
+#atlas button{padding:4px 9px;font-size:14px}#atlas .row{gap:5px}#mapHint{font-size:13px;overflow-wrap:anywhere}#atlas .bottom{padding-right:10px}
+#atlas .bottom button:disabled{opacity:.45}#nodePick{color:#f3ce85}
+body{padding-bottom:100px}
+@media(max-width:600px){#atlas{left:2vw;width:96vw;height:min(435px,76vh)}#satchel{right:10px;bottom:12px}#bagKey{width:56px;height:56px}#atlas button{font-size:13px;padding:4px 7px}}
+</style>
+<div id=satchel>
+<div id=pockets hidden>
+<button onclick="openAtlas()" id=mapKey>⧉　节点地图</button>
+<button class=plOnly onclick="pocket(0)">♙　人物卡</button>
+<button class=plOnly onclick="pocket(1)">◇　物品栏</button>
+<button class=plOnly onclick="pocket(2)">▤　手记</button>
+</div>
+<button id=bagKey aria-label="行囊" title="行囊 · 地图与随身物品" onclick="el('pockets').hidden=!el('pockets').hidden">
+<svg viewBox="0 0 64 64" fill="none" stroke-linejoin="round" stroke="#241608" stroke-width="2.3"><path d="M24 14V8Q32 2 40 8V14" stroke="#ddb565" stroke-width="4"/>
+<path d="M14 22Q12 11 31 11T51 22L55 51Q52 59 31 59T9 50Z" fill="#94481f"/>
+<path d="M10 29L5 34V49L13 53M53 30L60 35V49L53 53" fill="#bd7030"/>
+<path d="M10 17Q28 7 52 16L50 31Q32 41 13 30Z" fill="#cf8434"/>
+<path d="M14 18Q33 12 48 18M16 28Q32 35 47 28" stroke="#ffca68"/>
+<path d="M17 37H46L47 52H16Z" fill="#ba6628"/><path d="M18 39H44" stroke="#f4bb67"/>
+<path d="M27 15L36 14V43H27Z" fill="#77391e"/><rect x="26" y="26" width="11" height="11" rx="2" fill="#ffcc61"/><path d="M31 30V34"/></svg></button></div>
+<div id=atlas hidden role=region aria-label="浮动节点地图">
+<div class=row id=grip><h2 class=grow id=mapName></h2><button onclick="zoomMap(.8)">−</button><button onclick="centerMap()">复位</button><button onclick="zoomMap(1.25)">＋</button><button onclick="el('atlas').hidden=true" aria-label="关闭地图">✕</button></div>
+<svg id=carto viewBox="0 0 640 376" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<pattern id=graph width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="#315253" stroke-width="0.8"/></pattern>
+<filter id=cloud x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".013 .021" numOctaves="5" seed="21"/><feColorMatrix type="matrix" values="0.28 0.24 0.22 0 -0.11  0.29 0.27 0.25 0 -0.09  0.29 0.28 0.26 0 -0.06  0 0 0 0 1"/></filter>
+<filter id=blurFog x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="12"/></filter>
+<mask id=mistMask maskUnits="userSpaceOnUse" x="0" y="0" width="640" height="376"><rect width="640" height="376" fill="white"/><g id=clearings filter="url(#blurFog)"></g></mask>
+</defs>
+<rect width="640" height="376" fill="#102527"/><rect width="640" height="376" fill="url(#graph)"/>
+<g id=mist mask="url(#mistMask)"><rect width="640" height="376" fill="#25313a"/><rect width="640" height="376" filter="url(#cloud)" opacity=".85"/></g>
+<g id=roads></g><g id=places></g>
+</svg>
+<div class=row><em id=nodePick></em><small class=grow id=mapHint></small><button class=dmOnly id=asPL onclick="asPlayer=!asPlayer;renderMap()">玩家视野</button></div>
+<small id=roadText></small><div id=directorTools hidden><strong id=targetWarn></strong>
+<div class=row><select id=placeScene></select><button id=cue3 onclick="cue(false)">预览</button><button id=air3 class=gold onclick="cue(true)">仅放映</button></div>
+<div class=row><input id=stateNote placeholder="地点状态，仅 DM 可见" maxlength=500><button id=saveState onclick="writeNote()">记下状态</button></div></div>
+<div class="row dmOnly bottom"><button id=discover onclick="nodeAct('reveal')">揭示</button><button id=travel class=gold onclick="nodeAct('move')">移动队伍</button><button id=cover onclick="nodeAct('cover')">覆雾</button><span class=grow></span><button onclick="el('mapFile').click()">导入</button><button onclick="exportMap()">导出</button><input id=mapFile type=file accept=".json" hidden></div>
+</div></div>
+<style>
+#feed{height:195px;scrollbar-width:thin}#pin,#lastHost{color:var(--gold);background:var(--floor);border-left:3px solid var(--gold);padding:5px 10px;margin:7px 0;overflow-wrap:anywhere;max-height:110px;overflow:auto}
+#positionBar{font-size:14px;display:flex;flex-wrap:wrap;gap:9px;margin:0 0 9px;align-items:center}#positionBar span{color:var(--green);margin-right:auto}
+#console3{margin-bottom:8px}#console3 button{flex:1}
+#atlas{overflow:auto;height:min(680px,90dvh)}#carto{min-height:190px}#atlas #directorTools{flex-shrink:0}#placeScene{width:165px;min-width:0;flex:1}#stateNote{min-width:95px;width:145px;flex:1}#directorTools>.row{margin:4px 0}
+#roadText{display:block;max-height:58px;overflow:auto;overflow-wrap:anywhere;color:var(--green)}
+#archive{position:fixed;z-index:33;top:8vh;left:5vw;display:flex;flex-direction:column;gap:8px;width:min(530px,94vw);height:min(710px,83dvh);min-width:min(310px,92vw);min-height:min(310px,76dvh);resize:both;max-height:93dvh;max-width:96vw;overflow:auto;box-shadow:0 12px 60px #000b;border-color:var(--gold)}
+#archive h2{cursor:move;touch-action:none;user-select:none}#past{flex:1;overflow-y:auto;min-height:100px;overflow-wrap:anywhere;scrollbar-width:thin}
+#past article{padding:9px 3px;white-space:pre-wrap;border-bottom:1px solid var(--rim)}#past b{color:var(--green)}#past .roll b{color:var(--gold)}
+#archive input,#archive select,#saves3 input{min-width:0;width:110px}#saves3{width:min(560px,92vw)}#slots3 .row{border-top:1px solid var(--rim);padding:10px 0;overflow-wrap:anywhere}#slots3 span{min-width:0}
+#directorTools,#roadText,#grip,#atlas>.row{flex:none}
+@media(max-width:600px){#atlas{height:84dvh}#atlas button,#archive button{font-size:13px}#archive{left:2vw}#positionBar button{font-size:13px;padding:4px 7px}#mapHint{display:none}}
+</style>
+<section id=archive hidden><div class=row><h2 id=historyGrip class=grow>桌面实录</h2><button onclick="downloadLog()">导出全文</button><button onclick="el('archive').hidden=true">✕</button></div>
+<div class=row><input id=searchLog class=grow placeholder="搜索角色、关键词…" oninput="showLog()"><select id=logType onchange="showLog()"><option value="">全部</option><option>发言</option><option>掷骰</option><option>检定</option><option>移动</option><option>放映</option><option>读档</option><option>事件</option><option>时钟</option><option>物品</option><option>状态</option><option>席位</option></select><button onclick="el('past').scrollTop=0">最新</button></div>
+<div id=lastHost hidden></div><div id=past></div>
+<form id=say3 class=row><input class=grow id=line3 maxlength=120 required placeholder="输入行动或发言"><button>发送</button></form></section>
+<dialog id=saves3><div class=row><h2 class=grow>团存档</h2><button onclick="el('saves3').close()">关闭</button></div><p>自动保存游戏进度。分队与个人镜头仅在本次连接有效，重启或读档会归队。手动存档包含已保存的镜头、队伍、压力、地点状态、迷雾和路线。读档保留完整实录，停止音乐。</p>
+<div class=row><input id=saveName class=grow placeholder="存档名" maxlength=48><button id=saveNow class=gold onclick="saveSlot('save')">新建存档</button></div><p id=saveInfo></p><div id=slots3></div></dialog>
+<dialog id=joinConfirm><h2>确认归队</h2><p id=joinNote></p><div class=row><button onclick="el('joinConfirm').close()">取消</button><button class=gold id=joinOK>确认归队</button></div></dialog><dialog id=inspect><div class=row><strong id=inspectName class=grow></strong><button onclick="el('inspect').close()">关闭</button></div><img alt="" style="display:block;max-width:86vw;max-height:78dvh;object-fit:contain;width:1100px"></dialog>
+<style>
+#crew7{width:min(630px,95vw);max-height:90vh;overflow:auto;box-sizing:border-box}
+#crew7 h2{margin:0}#scores7{display:grid;grid-template-columns:repeat(auto-fit,minmax(113px,1fr));gap:9px;margin:13px 0}
+#scores7 label{padding:9px;border:1px solid var(--green);display:grid;gap:5px}
+#scores7 input{width:100%;min-width:0;box-sizing:border-box;font-size:20px}
+#stats7,#bag7{padding:10px 0;overflow-wrap:anywhere;color:var(--green)}
+#crew7 textarea{box-sizing:border-box;width:100%;height:65px;margin:6px 0}
+#err7{color:#ffa76b;display:block}#crew7 select{max-width:100%}
+</style><dialog id=crew7>
+<div class=row><h2 id=name7 class=grow></h2><button onclick="el('crew7').close()">取消</button></div>
+<div id=stats7></div><small>生命与状态由主持人更新。检定压力随失败累计。</small>
+<div id=scores7></div>
+<label>私人手记 · 仅本席位<textarea id=memo7 maxlength=400 placeholder="记录个人目标、经历与线索"></textarea></label>
+<div class=row><span class=grow id=bag7></span><button onclick="openBag()">管理背包</button></div>
+<hr><small>保存后可直接公开检定，队友能看到项目、目标与结果。</small>
+<div class=row style="margin:9px 0"><select id=field7></select><select id=skill7><option value=0>无技能</option><option value=10>受训 +10</option><option value=15>专家 +15</option><option value=20>大师 +20</option></select><select id=edge7><option value=0>标准</option><option value=1>优势</option><option value=-1>劣势</option></select></div>
+<small id=err7></small><div class=row><button id=save7 class=grow onclick="saveCrew(false)">保存人物卡</button><button class=gold id=roll7 onclick="saveCrew(true)">保存并公开掷骰</button></div>
+</dialog>
+<dialog id=bag6 style="width:min(560px,90vw);max-height:80vh;overflow:auto"><div class=row><h2 class=grow id=bagTitle></h2><button onclick="el('bag6').close()">关闭</button></div><div id=contents6></div><strong id=bagMsg style="color:#ffd384"></strong></dialog><dialog id=modal><h2 id=heading></h2><p id=body></p><button onclick="el('modal').close()">关闭</button></dialog>
+<style>
+body{--paper:#172324;--floor:#0b1416;--ink:#e3dbbd;--rim:#8c7346;--gold:#f7c874;--green:#85cebb;--tile:#283937;--muted:#aec0b8;--pattern:linear-gradient(90deg,#fff1 1px,transparent 1px);background:var(--floor);color:var(--ink);font:15px/1.55 "Microsoft YaHei",monospace}
+body[data-skin=arc]{--floor:#15100e;--paper:#2d211c;--tile:#473322;--rim:#a36e40;--gold:#ffd78c;--green:#b7d591;--ink:#f4e4c4;--muted:#ccb599}
+body[data-skin=delta]{--floor:#0b130e;--paper:#15201a;--tile:#283a2b;--rim:#698057;--green:#a6e27e;--gold:#e4d380;--ink:#dfebce;--muted:#aec6a3}
+body[data-skin=orbit]{--floor:#0b101c;--paper:#111e2f;--tile:#233750;--rim:#4485a4;--gold:#ff9759;--green:#67e2ef;--ink:#ddf6f7;--muted:#9cbad0}
+body[data-skin=jade]{--floor:#101a1a;--paper:#1f302b;--tile:#36483a;--rim:#84916a;--gold:#f2c295;--green:#b5efd0;--ink:#f4eed7;--muted:#c1cbb1}
+body[data-skin=noir]{--floor:#141314;--paper:#242427;--tile:#363539;--rim:#998d86;--gold:#ff927d;--green:#ddd5bd;--ink:#ece8df;--muted:#bebdba}
+body[data-skin=dream]{--floor:#130f24;--paper:#231e38;--tile:#392b52;--rim:#8266ac;--gold:#f0b9fc;--green:#8ce5df;--ink:#f3e7fe;--muted:#c8b6da}
+body[data-skin=ice]{--floor:#101921;--paper:#1b303e;--tile:#32495a;--rim:#759ab3;--gold:#f8df94;--green:#97edfc;--ink:#e7f4ff;--muted:#c1d5e5}
+body[data-skin=delta],body[data-skin=orbit]{font-family:Consolas,"Microsoft YaHei",monospace;background-image:repeating-linear-gradient(0deg,#0002 0 1px,transparent 1px 4px)}
+body:is([data-skin=arc],[data-skin=jade],[data-skin=gas]) h2{font-family:SimSun,serif;letter-spacing:2px}
+body:is([data-skin=orbit],[data-skin=delta]) h2{font-family:monospace;font-size:17px;letter-spacing:1px}
+body:is([data-skin=orbit],[data-skin=delta]) h2:before{content:"// ";color:var(--green)}
+body[data-skin=arc] h2:before,body[data-skin=dream] h2:before{content:"✦ ";color:var(--green)}
+body[data-skin=jade] h2:before{content:"◈ "}
+section,dialog,#atlas{background:var(--paper);border:2px solid var(--rim);box-shadow:inset 0 0 0 3px var(--floor),3px 3px 0 #0008;position:relative}
+dialog,#atlas{position:fixed}dialog{color:var(--ink);max-height:92dvh;overflow:auto}dialog::backdrop{background:#04080cdc}
+section:before,section:after{position:absolute;width:6px;height:6px;background:var(--gold);content:'';pointer-events:none}section:before{top:-2px;left:-2px}section:after{right:-2px;bottom:-2px}
+header{padding:9px 0}header strong{letter-spacing:2px;font-size:23px;text-shadow:2px 2px #000}
+header i,.pill{color:var(--gold);border-color:var(--rim)}
+button,select,input,textarea{border-radius:0;background:var(--floor);border-color:var(--rim);color:var(--ink)}
+button{background:var(--tile);box-shadow:inset 2px 2px #ffffff0c,inset -2px -2px #0004,1px 2px #0006}
+button:hover,button.current{color:var(--gold);border-color:var(--gold)}button:active{transform:translateY(1px)}
+button.gold{background:var(--gold);border-color:var(--gold);color:var(--floor)}
+small,label,.muted{color:var(--muted)}hr{border-color:var(--rim)}
+#bg,#layers img,#face,.pixel{image-rendering:pixelated}
+#musicbar{background:var(--paper);padding:7px 12px;border-left:4px solid var(--green);margin-bottom:10px}
+#musicbar input{width:min(145px,20vw)}#musicbar button{padding:3px 9px}
+#teamRows .member{margin:9px 0;border-left:3px solid var(--green);padding-left:10px}
+#teamRows .member .track{margin-top:5px}
+#library{width:min(1150px,96vw);padding:20px}
+#libGrid{display:grid;grid-template-columns:150px minmax(270px,1fr) 290px;gap:16px;margin-top:15px}
+#libMenu{display:flex;flex-direction:column;gap:4px}#libMenu button{text-align:left;padding:4px 9px}
+#tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;align-content:start;max-height:54vh;overflow:auto;padding:3px}
+#tiles button{padding:7px;text-align:left;overflow:hidden}#tiles button span{display:block;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;margin-top:5px}
+.thumb,#assetPic{background:var(--floor);display:grid;place-items:center;overflow:hidden;color:var(--gold);font:18px monospace;height:110px}
+.thumb img,#assetPic :is(img,video){width:100%;height:100%;min-width:0;min-height:0;object-fit:contain}
+#assetPic{height:155px;margin-bottom:10px}#assetPic audio{width:100%}
+#filePanel input,#filePanel select{width:100%;margin-bottom:7px}#filePanel button{font-size:14px;padding:5px 8px}
+#libMsg{color:var(--green);min-height:25px;overflow-wrap:anywhere}#usage{display:block;margin:7px 0;overflow-wrap:anywhere}
+body[data-skin=gas] section{background-image:repeating-linear-gradient(45deg,transparent 0 6px,#d5bc7c05 6px 7px)}
+body[data-skin=noir] section{border-top:4px double var(--muted)}
+body[data-skin=noir] h2{border-left:5px solid var(--gold);padding-left:9px;letter-spacing:3px}
+body[data-skin=arc] section{border:4px ridge var(--rim);background-image:repeating-linear-gradient(0deg,#542f1914 0 1px,transparent 1px 6px)}
+body[data-skin=jade] section{border:4px double var(--rim);background-image:linear-gradient(115deg,#8ac7980b,transparent)}
+body[data-skin=delta] section{border-width:1px;background-image:repeating-linear-gradient(0deg,#a6e27e07 0 1px,transparent 1px 4px)}
+body[data-skin=delta] .track span,body[data-skin=orbit] .track span{mask-image:repeating-linear-gradient(90deg,black 0 7px,transparent 7px 9px)}
+body[data-skin=orbit] section{border-top:4px solid var(--rim);background-image:linear-gradient(135deg,#4e83aa11,transparent)}
+body[data-skin=orbit] button.gold{background-image:repeating-linear-gradient(125deg,transparent 0 7px,#0001 7px 10px)}
+body[data-skin=dream] section{background-image:radial-gradient(ellipse at top right,#ad6fee24,transparent 70%);box-shadow:0 0 12px #8c53d41c,inset 0 0 0 3px var(--floor)}
+body[data-skin=ice] section{border-top:3px solid var(--green);background-image:linear-gradient(165deg,#bdffff10,transparent)}
+body[data-skin=ice] h2:before{content:'❄ ';color:var(--green)}
+#skins{width:min(690px,95vw)}#samples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:15px}
+#samples button{text-align:left;padding:0 0 8px}#samples span{display:block;padding:6px 8px 0}#samples canvas{width:100%;height:65px;image-rendering:pixelated;display:block}
+#samples .current{outline:2px solid var(--gold)}#unitName{color:var(--green);max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:930px){#libGrid{grid-template-columns:1fr}#libMenu{flex-direction:row;flex-wrap:wrap}#tiles{max-height:240px;grid-template-columns:repeat(auto-fill,minmax(103px,1fr))}#library{padding:12px}.thumb{height:80px}#libMenu button{font-size:13px}#assetPic{height:110px}#samples span{font-size:13px}}
+</style>
+<dialog id=library>
+<div class=row><h2 class=grow>幻梦境　/　团素材库</h2><button onclick="el('library').close()">关闭</button></div>
+<hr><div class=row><label>当前团　<select id=unitList></select></label><button id=openTeam onclick="switchTeam(false)">切换</button><span class=grow></span><input id=newTeam placeholder="输入新团名称" maxlength=40><button id=createTeam onclick="switchTeam(true)">＋ 建团</button></div>
+<div id=libGrid>
+<div id=libMenu></div><div><div class=row><input id=searchFiles class=grow placeholder="搜索文件名或标签" oninput="drawTiles()"><button class=gold id=importFiles onclick="el('filesInput').click()">＋ 导入素材</button><input type=file multiple hidden id=filesInput></div>
+<div id=libMsg></div><div id=tiles></div><hr><small id=bytes></small><p><small>先选分类，再批量导入。每份最多 32 MB。图片、音视频、PDF、TXT、JSON、Office 文档和 ZIP 均可入库。</small></p></div>
+<div id=filePanel><div id=assetPic>选择一份素材</div><div id=fileData hidden>
+<label>名称<input id=fileName maxlength=140></label><label>分类<select id=fileKind></select></label><label>标签<input id=fileTags maxlength=160 placeholder="章节、地点、人物"></label>
+<div class=row><button onclick="saveFile(false)">保存信息</button><button id=archiveFile onclick="saveFile(true)">归档</button><button onclick="downloadFile()">下载</button></div>
+<small id=usage></small><div id=libActions class=row></div></div>
+<hr><button id=saveAtlas onclick="saveMap()">保存当前地图进度到库</button></div></div></dialog>
+<dialog id=skins><div class=row><h2 class=grow>像素主题</h2><button onclick="el('skins').close()">关闭</button></div><p><small>点击切换全团的界面配色与装饰。主题不会改变检定规则或场景原图。</small></p><div id=samples></div></dialog>
+<dialog id=kick81 style="width:min(422px,88vw)"><h2>撤销当前席位</h2><p id=kickNote></p><p>会立即断开连接，重新入团需新邀请。不会删除已保存的团数据。</p><small id=kickWarn style="color:#ffb570"></small><hr><div class=row><button class=grow onclick="el('kick81').close()">取消</button><button class=gold id=kickNow>确认撤销</button></div></dialog><dialog id=editMember><h2>队友公开状态</h2><p id=memberName></p><div class=row><label>生命 <input type=number id=life></label><label>上限 <input type=number id=maxlife></label></div><p><input id=publicState class=max placeholder="公开状态，例如轻伤、失联" maxlength=32></p><small>留空两个数值就只公开状态。全团成员都能看到。</small><hr><div class=row><button id=dropMember onclick="changeMember(true)">移出离线名单</button><button class=gold id=saveMember onclick="changeMember()">更新</button><button onclick="el('editMember').close()">取消</button></div></dialog><style>
+#plane{position:absolute;inset:0;margin:auto;aspect-ratio:2.067;width:100%;height:auto;overflow:hidden}
+#frame:fullscreen #plane{height:min(100vh,48.38vw);width:min(100vw,206.7vh)}
+#layers img.card{border:2px solid var(--rim);box-shadow:0 0 0 3px var(--floor),0 8px 18px #000a}
+#plane.square{background:repeating-linear-gradient(45deg,#ffffff04 0 1px,transparent 1px 8px),linear-gradient(90deg,var(--paper),var(--floor),var(--paper))}
+#plane.square #bg{image-rendering:auto}
+#plane.square #sceneLabel{left:1%;max-width:23%;padding:5px 8px}
+#plane.square #live{right:1%;max-width:23%}
+#objs{max-height:185px;overflow:auto}
+@media(min-width:851px){body{padding-right:94px}#satchel{right:12px}}
+@media(max-width:850px){html{overflow:hidden;height:100%}body{height:calc(100dvh - 78px);overflow-y:auto}}
+#nodeLink{max-width:100%}#note{min-height:86px}
+#face{display:grid;place-items:center;font:32px SimSun;color:var(--gold)}
+@media(max-width:850px){#satchel{bottom:0;left:0;right:0;align-items:end;pointer-events:none}#satchel>*{pointer-events:auto}#bagKey{margin:0 12px 6px 0}#pockets{margin-right:12px}#plane.square #live{font-size:10px}#plane.square #sceneLabel{font-size:10px;padding:2px}}
+</style><div id=notice hidden></div><script>
+const el=id=>document.getElementById(id), val=id=>el(id).value
+const openOnStart=location.search==='?library'
+const autoMap=location.search==='?map'
+const key=location.hash.slice(1)||sessionStorage.getItem('seat')
+history.replaceState(null,'','/play')
+let me,desk,draft,at,selected=0,dirty=false,cache=new Map(),drag=null,uploadType,pool=[6,6,4],type='free',tick,reading=false,baseRev,paintSeq=0
+function warn(msg){el('notice').hidden=false;el('notice').textContent=msg;clearTimeout(tick);tick=setTimeout(()=>el('notice').hidden=true,3200)}
+async function api(path,b={},signal){
+ const r=await fetch('/'+path,{signal,method:'POST',headers:{Authorization:'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify(b)})
+ if(r.status===401){sessionStorage.setItem('expired9','1');sessionStorage.removeItem('seat');location.replace('/');throw Object.assign(Error('登录已失效'),{expired:true})}
+ if(!r.ok)throw Error((await r.json()).error)
+ return ['effect','asset','readFile'].includes(path)?r.blob():r.json()
+}
+window.onunhandledrejection=e=>warn(e.reason.message)
+function asset(id){
+ if(!cache.has(id))cache.set(id,api('asset',{id}).then(x=>URL.createObjectURL(x)).catch(e=>{cache.delete(id);throw e}))
+ return cache.get(id)
+}
+function button(root,text,run,cls=''){const b=document.createElement('button');b.textContent=text;b.onclick=run;b.className=cls;root.append(b);return b}
+function openBag(){drawBag();el('bag6').showModal()}
+async function transact(op,id,key,player){
+ try{await api('inventory',{op,id,key,player});el('bagMsg').textContent='';await sync()}
+ catch(e){el('bagMsg').textContent=e.message}
+}
+function drawBag(){
+ const {bag,jobs,here,near,busy,notice}=desk.inventory,root=el('contents6')
+ const label=me.admin?'物品管理':'背包'
+ el('inv6').textContent=label+(jobs.length?' · 待办 '+jobs.length:' · '+bag.length)
+ el('bagTitle').textContent=label
+ root.replaceChildren()
+ function line(s){
+  const row=document.createElement('div'),txt=document.createElement('span')
+  row.className='row';row.style.margin='12px 0';txt.className='grow';txt.textContent=s
+  row.append(txt);root.append(row);return row
+ }
+ if(notice)line('最近 · '+notice.name+'　'+notice.msg)
+ if(me.admin&&!jobs.length&&!bag.length)line('暂无申请。把变量从「布景」设为「可拾取」，关联地点并放映后，玩家可在背包申请。')
+ for(const t of jobs){
+  const row=line(t.from+(t.to?' → '+t.to:' 申请拾取')+' · '+t.name)
+  if(t.mine)button(row,'撤回',()=>transact('cancel',t.id,t.key))
+  else if(!!t.to!==me.admin){
+   button(row,t.to?'接收':'批准',()=>transact('accept',t.id,t.key),'current')
+   button(row,'拒绝',()=>transact('cancel',t.id,t.key))
+  }
+ }
+ if(!me.admin){
+  if(!here)line('镜头与位置不符，暂不能拾取或放下。')
+  else for(const o of desk.scene.objects.filter(o=>o.portable===true&&!jobs.some(t=>t.id===o.id)))
+   if(busy.includes(o.id))line('场中 · '+o.name+' · 等待主持人处理')
+   else button(line('场中 · '+o.name),'申请拾取',()=>transact('take',o.id))
+ }
+ line(me.admin?'实物去向 · 同一素材只对应一件实物':'随身物品 · '+bag.length+' 件')
+ for(const i of bag){
+  const row=line(i.name+(me.admin?' · '+(i.ground?'已放回场景':i.owner):''))
+  if(me.admin){
+   if(i.orphan)button(row,'离席 · 回收到主队',()=>transact('recover',i.id))
+  }else if(!jobs.some(t=>t.id===i.id)){
+   for(const name of near)button(row,'交给'+name,()=>transact('offer',i.id,null,name))
+   if(here)button(row,'放回场景',()=>transact('drop',i.id))
+  }
+ }
+ if(!me.admin&&bag.length&&!near.length)line('同一地点没有其他可转交的队友。')
+}
+let crewVersion=null
+function crewStatus(){
+ const p=desk.party.find(x=>x.name===me.name)
+ const pressure=Object.hasOwn(desk.pressure,me.name)?desk.pressure[me.name]:0
+ el('stats7').textContent='生命 '+(p?.hp==null?'未填写':p.hp+' / '+p.max)+'　｜　'+(p?.status||'待填写')+'　｜　检定压力 +'+pressure
+ const bag=desk.inventory.bag
+ el('bag7').textContent='随身 · '+bag.length+' 件　'+bag.map(i=>i.name).join('、')
+}
+function openCrew(){
+ const c=desk.card
+ crewVersion=c?.version??null
+ el('name7').textContent='乘组卡　/　'+me.name
+ el('err7').textContent=''
+ el('memo7').value=c?.memo||''
+ el('scores7').replaceChildren();el('field7').replaceChildren()
+ desk.fields.forEach((name,i)=>{
+  const label=document.createElement('label'),input=document.createElement('input')
+  input.type='number';input.min=1;input.max=100;input.placeholder='—'
+  input.value=c?.scores[i]??''
+  input.onfocus=()=>el('field7').selectedIndex=i
+  label.append(name,input);el('scores7').append(label)
+  el('field7').add(new Option(name,i))
+ })
+ el('field7').value=c?.field??Math.max(0,c?.scores.findIndex(n=>n!==null)??0)
+ el('skill7').value=c?.training??0;el('edge7').value=c?.edge??0
+ crewStatus();el('crew7').showModal()
+}
+async function saveCrew(roll){
+ const scores=Array.from(el('scores7').querySelectorAll('input'),x=>x.validity.badInput?-1:x.value===''?null:x.valueAsNumber)
+ const field=+val('field7'),training=+val('skill7'),edge=+val('edge7')
+ if(roll&&scores[field]===null){el('err7').textContent='请先填写'+desk.fields[field];return}
+ el('save7').disabled=el('roll7').disabled=true
+ let saved=false
+ try{
+  const c=await api('crew',{scores,field,training,edge,memo:val('memo7'),version:crewVersion})
+  saved=true;desk.card=c;crewVersion=c.version
+  if(roll)await api('toss',{type:'mother',field,version:c.version,training,edge})
+  el('crew7').close();if(!roll)warn('乘组卡已保存');await sync()
+ }catch(e){el('err7').textContent=(saved?'卡已保存，未确认投骰。':'')+e.message}
+ finally{el('save7').disabled=el('roll7').disabled=false}
+}
+function detail(n){if(n===0&&!me.admin&&desk.system==='mother')return openCrew();if(n===1)return openBag();if(desk.system==='mother'){el('heading').textContent=['乘组卡','随身物品','任务简报'][n];el('body').textContent=['本团用母舰 1E。按角色卡输入属性与技能等级。压力、损伤由监守另记。','核对随身装备和真空服。物品归属请在桌面记录中说明。','前往宇普西龙 14 号站接货。先与队长确认货单，再调查失踪事件。'][n];el('modal').showModal();return}el('heading').textContent=['调查员','随身物品','调查手记'][n];el('body').textContent=['侦查 65 / 32 / 13　聆听 55 / 27 / 11　智力 70　幸运 42','怀表、手电筒、旧港区地图、笔记本。','水位还在上涨。门后每隔几分钟就传来三声叩击。'][n];el('modal').showModal()}
+function mark(){dirty=true;el('live').textContent='预览 · 未放映';el('live').style.color='#ffd384'}
+function describe(){
+ el('sceneLabel').textContent=draft.title;el('desc').textContent=me.admin&&!dirty&&at===desk.at&&JSON.stringify(draft)===JSON.stringify(desk.scene)?desk.caption:draft.text
+ const preview=me.admin&&(dirty||at!==desk.at||JSON.stringify(draft)!==JSON.stringify(desk.scene))
+ el('live').textContent=preview?(dirty?'预览 · 未保存':'备幕 · 未放映'):'● 正在放映';el('live').style.color=preview?'#ffd384':''
+}
+function place(img,o){Object.assign(img.style,{left:o.x+'%',top:o.y+'%',height:o.h+'%'})}
+let action14=null,ask14=null
+function intent(o){
+ action14={object:o.id,scene:desk.scene.title,at:desk.at}
+ el('sendtext').value='我想调查「'+o.name+'」'
+ el('sendtext').focus();el('drop14').hidden=false
+}
+function drop14(){action14=null;el('drop14').hidden=true;el('sendtext').value=''}
+el('roll141').oncancel=event=>{event.preventDefault();link14(null)}
+function link14(e){
+ ask14=e
+ el('dest').disabled=!!e
+ el('link14').hidden=!e
+ el('whyRoll').value=e?'调查线索':''
+ if(e){
+  el('dest').value=e.name
+  el('source14').textContent=(e.hidden?'仅主持人看结果 · ':'')+e.name+' · '+e.text
+  const dialog=el('roll141')
+  dialog.append(el('dice141'))
+  dialog.showModal()
+  el('whyRoll').focus({preventScroll:true});el('whyRoll').select()
+ }else{
+  el('roll141').close()
+  el('lower').prepend(el('dice141'))
+  el('dest').value=''
+ }
+}
+async function paint(){
+ el('inspect').close()
+ const seq=++paintSeq
+ describe()
+ const visible=draft.objects.map((o,i)=>[o,i]).filter(([o])=>o.on)
+ if(me.admin&&at===desk.at&&!dirty&&JSON.stringify(draft)===JSON.stringify(desk.scene)){
+  visible.length=0
+  for(const o of desk.projected){const i=draft.objects.findIndex(v=>v.id===o.id&&v.on);visible.push([i<0?o:draft.objects[i],i])}
+ }
+ const [bg,...urls]=await Promise.all([asset(draft.bg),...visible.map(([o])=>asset(o.id))])
+ if(seq!==paintSeq)return
+ if(!me.admin){
+ el('face').style.backgroundImage=draft.bg==='crypt'?'url("'+bg+'")':'none'
+ el('face').textContent=draft.bg==='crypt'?'':me.name.slice(0,1)
+ }
+ el('plane').classList.toggle('square',draft.layout==='board')
+ el('bg').style.imageRendering=desk.system==='mother'?'auto':'';el('bg').className=draft.bg==='crypt'?'built':'';el('bg').src=bg
+ el('layers').replaceChildren();el('targets').replaceChildren();if(!visible.length)el('targets').textContent='直接描述你的行动。'
+ visible.forEach(([o,i],j)=>{
+ const img=new Image();img.src=urls[j];img.alt=o.name;img.classList.toggle("card",!!o.card);img.draggable=false;place(img,o)
+ if(me.admin&&i<0){img.style.pointerEvents="none"}else if(me.admin){
+ img.classList.toggle('chosen',i===selected)
+ img.onpointerdown=e=>{e.preventDefault();selected=i;list();for(const m of el('layers').children)m.classList.toggle('chosen',m===img);drag={x:e.clientX,y:e.clientY,a:o.x,b:o.y};img.setPointerCapture(e.pointerId)}
+ img.onpointermove=e=>{if(!drag||!img.hasPointerCapture(e.pointerId))return
+ const box=el('plane').getBoundingClientRect(),limit=x=>Math.max(0,Math.min(100,Math.round(x)))
+ o.x=limit(drag.a+100*(e.clientX-drag.x)/box.width);o.y=limit(drag.b+100*(e.clientY-drag.y)/box.height);place(img,o);mark()}
+ img.onlostpointercapture=()=>drag=null
+ }else{img.onclick=()=>intent(o);button(el('targets'),o.name,()=>intent(o))
+ button(el('targets'),'放大查看',()=>{el('inspectName').textContent=o.name;el('inspect').querySelector('img').src=urls[j];el('inspect').showModal()})}
+ el('layers').append(img)
+ })
+}
+
+function list(){
+ el('objs').replaceChildren()
+ draft.objects.forEach((o,i)=>{
+ const row=document.createElement('div');row.className='row';el('objs').append(row)
+ button(row,o.name,()=>{selected=i;list();paint()},'grow '+(i===selected?'current':''))
+ button(row,o.on?'隐藏':'显示',()=>{if(desk.system==='mother'&&!o.on)for(const v of draft.objects)v.on=false;o.on=!o.on;mark();list();paint()})
+ button(row,o.portable?'可拾取':'布景',()=>{o.portable=!o.portable;mark();list();paint()},o.portable?'current':'')
+ button(row,'移除',()=>{draft.objects.splice(i,1);selected=0;mark();list();paint()})
+ })
+ const item=draft.objects[selected];el('toolbar').hidden=!item
+ if(item){el('size').value=item.h;el('pct').textContent=item.h+'%'}
+}
+function front(){draft.objects.push(...draft.objects.splice(selected,1));selected=draft.objects.length-1;mark();list();paint()}
+el('size').oninput=()=>{draft.objects[selected].h=+val('size');el('pct').textContent=val('size')+'%';mark();paint()}
+function linkOptions(){
+ if(!me?.admin||!draft||!atlasData)return
+ el('nodeLink').replaceChildren(new Option('无关联地点',''),...atlasData.nodes.map(n=>new Option(n.name,n.id)))
+ el('nodeLink').value=draft.node||''
+}
+el('nodeLink').onchange=()=>{draft.node=val('nodeLink');mark()}
+function load(s,i){
+ draft=structuredClone(s);at=i;selected=0;dirty=!!(me.admin&&i===desk.scenes.length);baseRev=desk.rev
+ if(me.admin){
+ linkOptions();el('steps').replaceChildren()
+ desk.scenes.forEach((x,j)=>el('steps').add(new Option((j===desk.at?'● ':'')+(j+1)+'　'+x.title,j)))
+ if(i===desk.scenes.length)el('steps').add(new Option('新幕 · 未放映',i))
+ if(i===desk.at&&JSON.stringify(s)!==JSON.stringify(desk.scenes[i])){el('steps').add(new Option('● 当前放映 · '+s.title,'live'));el('steps').value='live'}else el('steps').value=i;el('title').value=s.title;el('prose').value=s.text;el('afterTake').value=s.afterTake||'';el('note').value=s.note;list()
+ }
+ paint()
+}
+function discard(){load(desk.scene,desk.at)}
+function okToChange(){return !dirty||confirm('放弃当前未放映的修改？')}
+el('steps').onchange=()=>{if(okToChange()){if(val('steps')==='live')return discard();const i=+val('steps');load(desk.scenes[i],i)}else el('steps').value=at}
+function newScene(){if(okToChange())load({title:'新场景',text:'',note:'',objects:[],bg:draft.bg},desk.scenes.length)}
+for(const [id,k] of [['title','title'],['prose','text'],['note','note']])el(id).oninput=()=>{draft[k]=val(id);mark();describe()}
+function pick(k){uploadType=k;el('file').click()}
+el('file').onchange=async()=>{
+ const f=el('file').files[0];el('file').value='';if(!f)return
+ if(f.size>8*1024*1024)return warn('单张图片最多 8 MB')
+ const dest=draft,k=uploadType
+ const src=await new Promise((yes,no)=>{const r=new FileReader();r.onload=()=>yes(r.result);r.onerror=no;r.readAsDataURL(f)})
+ const {id}=await api('upload',{src,name:f.name,kind:k==='bg'?'背景':'立绘'});if(draft!==dest)return warn('当前场景已切换，请重新添加')
+ if(k==='bg')draft.bg=id
+ else{if(draft.objects.length>=20)return warn('每幕最多 20 个变量');selected=draft.objects.push({id,name:f.name.slice(0,18),on:true,x:50,y:54,h:55})-1}
+ mark();list();paint()
+}
+async function publish(prepare=false){
+ if(!audience&&!prepare&&draft.note?.includes('仅佩戴者可知')&&!confirm('这是个人线索，放映将公开给所有人。确认公开？'))return
+ const i=at
+ el('publish').disabled=el('prepare').disabled=true
+ try{
+  while(reading)await new Promise(r=>setTimeout(r,35))
+  reading=true
+  await api(prepare?'prepare':'broadcast',{scene:draft,at:i,rev:baseRev,audience})
+  desk=await api('desk',{audience});mapSync(desk.atlas);load(audience&&!prepare?desk.scene:desk.scenes[i],i)
+  drawLocation();feed();if(!panel.hidden)renderMap()
+  warn(prepare?'备幕已保存，玩家画面未变':audience?'已单独放映给 '+audience:'已公映 · 不覆盖个人镜头')
+ }finally{reading=false;el('publish').disabled=el('prepare').disabled=false}
+}
+function dice(){
+ el('dice').replaceChildren();let terms=[]
+ for(const n of [4,6,8,10,12,20,100]){
+ const count=pool.filter(v=>v===n).length
+ const b=button(el('dice'),'D'+n,()=>{if(pool.length>=40)return warn('每次最多 40 颗');pool.push(n);dice()},count?'used':'')
+ const x=document.createElement('small');x.textContent=count?'× '+count:'＋';b.append(x)
+ if(count)terms.push(count+'D'+n)
+ }
+ const mod=+val('mod')
+ el('formula').textContent=terms.length?terms.join(' + ')+(mod>0?' + '+mod:mod<0?' − '+(-mod):''):'点击骰子添加'
+ el('toss').disabled=type==='free'&&!pool.length
+}
+el('mod').oninput=dice
+function summary(){const n=+val('bonus');el('summary').textContent='个位 × 1　十位 × '+(Math.abs(n)+1)+'　'+(n===0?'标准':n>0?'取小':'取大')+'　目标 ≤ '+Math.floor(+val('skill')/[1,2,5][el('difficulty').selectedIndex])}
+el('cocControls').oninput=summary
+function mode(t){
+ type=t;el('poolBox').hidden=el('modlabel').hidden=t!=='free';el('cocControls').hidden=t!=='coc'
+ el('motherPool').hidden=t!=='mother';for(const k of ['free','coc','mother'])el(k).classList.toggle('current',k===t)
+ el('toss').textContent=t==='free'?'组合掷骰':'掷百分骰';summary();dice()
+}
+async function toss(){await api('toss',{type,pool,base:+val('motherBase'),training:+val('training'),edge:+val('edge'),mod:+val('mod'),hidden:el('secret').checked,skill:+val('skill'),level:el('difficulty').selectedIndex,bonus:+val('bonus')});await sync()}
+el('send').onsubmit=async e=>{e.preventDefault();await api('intent',{...action14,text:val('sendtext')});drop14();await sync()}
+let catalogue11={},links11=[]
+let audition13=null,gain13=.25
+function stop13(message='本机试听已停止'){
+ const job=audition13
+ if(!job)return
+ audition13=null
+ job.btn.textContent='试听'
+ job.out.textContent=message
+ job.abort.abort()
+ if(job.sound){
+  job.sound.onended=job.sound.ontimeupdate=job.sound.onerror=null
+  job.sound.pause()
+  job.sound.removeAttribute('src')
+  job.sound.load()
+  URL.revokeObjectURL(job.url)
+ }
+}
+function attach13(root,pick,read,which){
+ const btn=button(root,'试听',async()=>{
+  if(audition13?.btn===btn)return stop13()
+  stop13()
+  const track=read()
+  if(!track)return
+  const out=el(which),abort=new AbortController()
+  const job=audition13={btn,out,abort}
+  const active=()=>audition13===job
+  const label=track.name
+  out.textContent='载入 · '+label
+  btn.textContent='停止'
+  try{
+   const blob=await api('readFile',{id:track.id},abort.signal)
+   if(!active())return
+   job.url=URL.createObjectURL(blob)
+   const a=job.sound=new Audio(job.url)
+   a.volume=gain13
+   a.onended=()=>{if(active())stop13('已试听 · '+label)}
+   a.onerror=()=>{if(active())stop13('无法解码 · '+label)}
+   a.ontimeupdate=()=>{
+    if(!active())return
+    if(a.currentTime>=15)return stop13('试听结束 · '+label)
+    out.textContent='▶ '+Math.floor(a.currentTime)+' 秒 · '+label
+   }
+   await a.play()
+  }catch(e){if(active())stop13('试听失败 · '+e.message)}
+ },'try13')
+ btn.type='button'
+ btn.setAttribute('aria-label','本机试听或停止 · '+(pick.getAttribute('aria-label')||pick.parentElement.textContent.split(' · ')[0]))
+ const refresh=()=>{stop13();btn.disabled=!read()}
+ pick.addEventListener('change',refresh)
+ btn.disabled=!read()
+}
+for(const id of ['time9','plans10']){
+ const box=el(id)
+ box.addEventListener('close',()=>{if(audition13&&box.contains(audition13.btn))stop13()})
+ box.addEventListener('cancel',()=>stop13())
+}
+for(const id of ['track10','fx11']){
+ const pick=el(id)
+ attach13(pick.parentElement,pick,()=>catalogue11.tracks?.find(x=>x.id===pick.value),'clockPreview13')
+}
+for(const knob of document.querySelectorAll('.gain13'))knob.oninput=()=>{
+ gain13=knob.value/100
+ if(audition13?.sound)audition13.sound.volume=gain13
+ for(const other of document.querySelectorAll('.gain13'))other.value=knob.value
+}
+window.addEventListener('pagehide',()=>stop13())
+function bind11(line,index,step,key,title,rows){
+ const source=step[key],hash=step[key+'Hash']
+ const candidates=rows.filter(x=>hash?x.hash===hash:x.name===source)
+ const selected=candidates.length===1?candidates[0]:null
+ const tag=document.createElement('div'),pick=document.createElement('select')
+ tag.style.cssText='display:flex;gap:8px;align-items:center;margin:5px 0;overflow-wrap:anywhere'
+ tag.textContent=title+' · '+source
+ pick.style.cssText='flex:1;max-width:66%'
+ pick.add(new Option(selected?(hash?'指纹一致 · ':'同名 · ')+selected.name:(candidates.length?'重名，选择替代项':'缺失，选择替代项'),''))
+ for(const [n,row] of rows.entries())pick.add(new Option((n+1)+'　'+row.name+(row.hash?' · '+row.hash.slice(0,6):''),row.id))
+ pick.required=!selected
+ pick.onchange=()=>{
+  links11[index][key]=pick.value
+  check11()
+ }
+ pick.style.minWidth='0'
+ pick.setAttribute('aria-label',title+' · '+source)
+ tag.append(pick);line.append(tag)
+ if(key==='track'||key==='effect')attach13(tag,pick,()=>pick.value?rows.find(x=>x.id===pick.value):selected,'plansPreview13')
+}
+function check11(){
+ const missing=el('details10').querySelectorAll('select:invalid').length
+ const p=chosen10()
+ el('copy12').disabled=el('apply10').disabled=!!missing||!p
+ const rows=el('details10').querySelectorAll('select')
+ const manual=[...rows].filter(x=>x.value).length
+ el('summary12').textContent=p?p.steps.length+' 项事件 · 自动匹配 '+(rows.length-manual-missing)+' · 手选 '+manual+' · 待补 '+missing+'　另存仅保留本模板，不会排入时钟。':''
+ el('status10').textContent=missing?'还有 '+missing+' 项需指定，本次选择不会修改源文件。':''
+}
+function mapping11(line,step){
+ const i=links11.push({})-1
+ if(step.scope==='scene'){
+  if(step.scene!==catalogue11.title)bind11(line,i,step,'scene','场景',[{id:catalogue11.title,name:catalogue11.title}])
+  bind11(line,i,step,'object','变量',catalogue11.objects)
+ }
+ if(step.scope==='player')bind11(line,i,step,'player','接收人',desk.people.map(x=>({name:x.name,id:x.name})))
+ if(step.track)bind11(line,i,step,'track','配乐',catalogue11.tracks)
+ if(step.effect)bind11(line,i,step,'effect','音效',catalogue11.tracks)
+}
+let templates10=[],file10=null
+function chosen10(){return val('list10')==='file'?file10:templates10[Number(val('list10'))]}
+async function library10(){
+ const x=await api('schedule',{op:'list'})
+ templates10=x.plans;catalogue11=x
+ const fx=el('fx11'),lastFx=fx.value
+ fx.replaceChildren(new Option('无单次音效',''),...x.tracks.map(t=>new Option(t.name,t.id)))
+ if([...fx.options].some(o=>o.value===lastFx))fx.value=lastFx
+ const pick=el('track10'),last=pick.value
+ pick.replaceChildren(new Option('保持现有声音',''),new Option('停止配乐','stop'),...x.tracks.map(t=>new Option(t.name,t.id)))
+ if([...pick.options].some(o=>o.value===last))pick.value=last
+ for(const s of [pick,fx])s.parentElement.querySelector('.try13').disabled=!x.tracks.some(t=>t.id===s.value)
+}
+async function openPlans10(){
+ stop13()
+ el('plans10').showModal()
+ try{await library10();file10=null;fill10()}catch(e){el('status10').textContent=e.message}
+}
+function fill10(){
+ el('list10').replaceChildren(...templates10.map((p,i)=>new Option(p.name,String(i))))
+ if(file10){el('list10').add(new Option('文件 · '+file10.name,'file'));el('list10').value='file'}
+ show10()
+}
+function show10(){
+ stop13()
+ const p=chosen10(),box=el('details10')
+ el('del10').disabled=!p||p===file10
+ el('apply10').disabled=!p
+ el('status10').textContent=''
+ box.textContent=p?'':'暂无模板。先安排事件或导入日程。'
+ links11=[]
+ for(const step of p?.steps||[]){
+  const line=document.createElement('p')
+  line.textContent='+'+step.minutes+' 分　'+({player:'仅 '+step.player,dm:'仅主持人',all:'全团',scene:step.scene+' / '+step.object}[step.scope]||'未知类型')+'　'+step.text+(step.stop?'　■ 停止配乐':step.track?'　♫ '+step.track:'')
+  mapping11(line,step)
+  box.append(line)
+ }
+ check11()
+}
+async function manage10(op,batch){
+ stop13()
+ const plan=chosen10(),name=['save','copy'].includes(op)?val('title10'):plan?.name
+ const mapped=op==='apply'||op==='copy'
+ if(op==='copy'&&!name.trim()){el('title10').focus();el('status10').textContent='请输入新模板名，原模板将保留。';return}
+ if(op==='remove'&&!confirm('从本团日程库移除「'+name+'」？已排入的事件会保留。'))return
+ try{
+  const x=await api('schedule',{op,batch,name,links:mapped?links11:undefined,projection:catalogue11.projection,plan:mapped?plan:undefined,version:desk.clock.version})
+  if(x.plans){
+   templates10=x.plans;file10=null;fill10()
+   el('title10').value='';el('status10').textContent=op==='copy'?'已另存并选中「'+name.trim()+'」，时钟未改变。':op==='save'?'已保存':'已移除'
+  }else{
+   el('plans10').close()
+   el('err9').textContent=op==='apply'?'已排入 '+plan.steps.length+' 项':'已撤销本组剩余事件'
+   await sync()
+  }
+ }catch(e){el(el('plans10').open?'status10':'err9').textContent=e.message}
+}
+el('input10').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return
+ e.target.value=''
+ try{
+  if(f.size>60000)throw Error()
+  const p=JSON.parse(await f.text())
+  if(p?.format!=='dream-1'||typeof p.name!=='string'||!Array.isArray(p.steps)||!p.steps.length||p.steps.length>100||p.steps.some(s=>!s||typeof s.text!=='string'))throw Error()
+  file10=p;fill10()
+ }catch{el('status10').textContent='无法打开。请使用 60 KB 以内的幻梦境日程 JSON。'}
+}
+function download10(){
+ const plan=chosen10();if(!plan)return
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(plan)],{type:'application/json'}))
+ a.download=plan.name+'.dream.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+let clockBusy=false
+function eventMark(e){
+ if(e.kind==='事件'){
+  if(e.name.startsWith('事件 · 公映聚焦 · '))return '[公映席位] '
+  if(e.name.startsWith('事件 · 仅 ')||e.name.includes('仅主持人'))return '[私密] '
+ }
+ return e.hidden?(e.kind==='掷骰'?'[暗投] ':'[私密] '):''
+}
+let timeReady=0
+function openTime(){
+ timeReady=performance.now()+480
+ if(me.admin)library10().catch(e=>el('err9').textContent=e.message)
+ el('err9').textContent=''
+ renderTime()
+ el('time9').showModal()
+}
+async function clockAct(op,minutes,id){
+ stop13()
+ if(clockBusy||performance.now()<timeReady)return
+ clockBusy=true
+ const {now,version}=desk.clock
+ const choice=el('scope9').value
+ try{
+  const result=await api('clock',{op,minutes,id,version,fx:op==='schedule'?val('fx11'):undefined,audio:op==='schedule'?val('track10'):undefined,text:val('text9'),scope:choice.startsWith('seat:')?'player':choice.startsWith('focus:')?'scene':choice,player:choice.slice(5),object:choice.slice(6),projection:desk.clock.projection})
+  if(op==='schedule'){el('text9').value='';el('track10').value='';el('fx11').value='';for(const btn of document.querySelectorAll('.pair13 .try13'))btn.disabled=true}
+  el('err9').textContent=op==='advance'?'已推进 '+(result.now-now)+' 分钟':op==='cancel'?'事件已撤销':'已安排在 '+minutes+' 分钟后'
+  await sync()
+ }catch(e){el('err9').textContent=e.message}
+ finally{clockBusy=false}
+}
+function renderTime(){
+ const c=desk.clock
+ el('clock9').textContent='◷ '+c.label
+ el('timeTitle9').textContent='游戏时间　'+c.label
+ el('host9').hidden=!me.admin
+ function row(root,e,scheduled){
+  const line=document.createElement('article'),label=document.createElement('b')
+  label.textContent=(e.label||e.time)+'　'+e.name
+  line.append(label,document.createElement('br'),e.text+(e.track?'　♫ '+e.track:'')+(e.fxName?'　♪ '+e.fxName:'')+'　')
+  if(scheduled)button(line,'撤销',()=>clockAct('cancel',null,e.id))
+  if(scheduled&&e.batch&&c.pending.find(t=>t.batch===e.batch)===e)button(line,'撤销本组余项',()=>manage10('undo',e.batch))
+  root.append(line)
+ }
+ const past=el('past9');past.textContent=c.past.length?'':'尚无已触发的事件。'
+ for(const e of c.past)row(past,e,false)
+ if(!me.admin)return
+ const dest=el('scope9'),choice=dest.value
+ dest.replaceChildren(new Option('仅主持人','dm'),new Option('全团','all'))
+ for(const p of desk.people)dest.add(new Option('仅 '+p.name,'seat:'+p.name))
+ for(const obj of c.targets)dest.add(new Option('公映聚焦 · '+obj.name,'focus:'+obj.id))
+ if([...dest.options].some(o=>o.value===choice))dest.value=choice
+ const list=el('queue9'),first=c.pending[0]
+ list.textContent=first?'':'暂无安排。'
+ for(const e of c.pending)row(list,e,true)
+ el('next9').disabled=!first
+ el('next9').textContent=first?'到下一事件 · '+(first.at-c.now)+' 分':'到下一事件'
+ el('next9').onclick=()=>first&&clockAct('advance',first.at-c.now)
+}
+function feed(){
+ for(const id of ['pin','lastHost']){el(id).hidden=!desk.pin;el(id).textContent='主持人　'+desk.pin}
+ el('feed').replaceChildren()
+ if(!desk.events.length)el('feed').textContent='当前场景 · '+desk.scene.title+'。可发送行动，或选择检定。'
+ for(const e of desk.events){const a=document.createElement('article'),h=document.createElement('b');h.textContent=eventMark(e)+e.name+'　'+e.time;a.append(h)
+  if(me.admin&&e.action){
+   const pending=desk.requests.find(t=>t.action===e.action&&!t.result)
+   const btn=button(a,e.resolved?'已判定':pending?'撤销检定':'检定',()=>pending?reqAction('cancel',pending.id,btn):link14(e),'gold')
+   btn.disabled=!!e.resolved
+   btn.style.cssText='padding:2px 8px;margin-left:8px'
+  }
+  a.append(document.createElement('br'),e.text);el('feed').append(a)}
+}
+let atlasData,picked,asPlayer=false,zoom=1,cx=320,cy=188
+const panel=el('atlas'),canvas=el('carto')
+function pocket(i){el('pockets').hidden=true;detail(i)}
+function openAtlas(){if(!atlasData)return warn('此窗口连接旧版服务，请使用新版地图预览窗口');el('pockets').hidden=true;panel.hidden=false;renderMap();boundWindow()}
+function mapSync(m){
+ if(!m)return
+ if(atlasData?.rev===m.rev&&atlasData?.scope===m.scope)return
+ atlasData=m;linkOptions();picked=m.current;centerMap()
+ if(!panel.hidden)renderMap()
+}
+function makeSVG(tag,props,group){
+ const obj=document.createElementNS('http://www.w3.org/2000/svg',tag)
+ for(const [k,v] of Object.entries(props))obj.setAttribute(k,v)
+ group.append(obj);return obj
+}
+function renderMap(){
+ if(!atlasData)return
+ const {title,nodes,edges,current,known}=atlasData
+ const seen=new Set(known||nodes.map(n=>n.id)),full=me.admin&&!asPlayer
+ const places=el('places'),roads=el('roads'),clear=el('clearings')
+ for(const g of [places,roads,clear])g.replaceChildren()
+ if(!full&&!seen.has(picked))picked=current
+ el('mapName').textContent=title
+ el('asPL').textContent=asPlayer?'返回全图':'玩家视野'
+ el('mist').setAttribute('opacity',full?.42:1)
+ const lookup=new Map(nodes.map(n=>[n.id,n]))
+ for(const [a,b] of edges){
+  const knownPath=seen.has(a)&&seen.has(b)
+  if(!knownPath&&!full)continue
+  const p=lookup.get(a),q=lookup.get(b),ends={x1:p.x,y1:p.y,x2:q.x,y2:q.y,'stroke-linecap':'round'}
+  if(title==='Y-14 · 站内探索'&&a==='tunnel'&&b==='gap'){
+   const d='M'+p.x+' '+p.y+' L112 361 H345 L'+q.x+' '+q.y
+   if(knownPath)makeSVG('path',{d,fill:'none',stroke:'black','stroke-width':65},clear)
+   makeSVG('path',{d,fill:'none',stroke:knownPath?'#bc9d5b':'#768080','stroke-width':knownPath?4:2,'stroke-dasharray':knownPath?'none':'6 7'},roads)
+   continue
+  }
+  if(knownPath)makeSVG('line',{...ends,stroke:'black','stroke-width':76},clear)
+  makeSVG('line',{...ends,stroke:knownPath?'#bc9d5b':'#768080','stroke-width':knownPath?4:2,'stroke-dasharray':knownPath?'none':'6 7'},roads)
+ }
+ for(const n of nodes){
+  const known=seen.has(n.id),here=n.id===current
+  if(!known&&!full)continue
+  if(known)makeSVG('circle',{cx:n.x,cy:n.y,r:68,fill:'black'},clear)
+  const g=makeSVG('g',{transform:'translate('+n.x+' '+n.y+')','data-node':n.id},places)
+  if(picked===n.id)makeSVG('circle',{r:24,fill:'none',stroke:'#ffe1a1','stroke-dasharray':'3 4'},g)
+  makeSVG('circle',{r:17,fill:here?'#ebbf69':known?'#1f4a43':'#273137',stroke:known?'#ffd990':'#94a2a2','stroke-width':2},g)
+  makeSVG('path',{d:here?'M0 -10L9 9L0 4L-9 9Z':'M0 -6L6 0L0 6L-6 0Z',fill:here?'#382712':known?'#c7dfca':'#7e908e'},g)
+  const t=makeSVG('text',{y:39,'text-anchor':'middle'},g);t.textContent=n.name
+  if(!known)t.style.fill='#abb7bb'
+  const visits=(atlasData.trail||[]).flatMap((id,i)=>id===n.id?[i+1]:[])
+  if(visits.length&&!asPlayer){const v=makeSVG('text',{x:23,y:-15,'text-anchor':'start'},g);v.textContent=visits.slice(-2).join('·');v.style.fill='#83f7da';v.style.fontSize='12px'}
+  g.onclick=()=>{picked=n.id;renderMap()}
+ }
+ el('nodePick').textContent=lookup.get(picked).name+' · '+(picked===current?(me.admin?(audience?audience+'所在':'主队所在'):(desk.isApart?'我的位置':'主队所在')):seen.has(picked)?'已探索':'未探索')
+ el('mapHint').textContent='已探索 '+seen.size+' 处　'+(full?'虚线仅 DM 可见':'灰雾为未知区域')
+ el('discover').disabled=seen.has(picked)||asPlayer
+ el('cover').disabled=picked===current||!seen.has(picked)||asPlayer
+ el('travel').textContent=audience?'移动 '+audience:'移动主队';el('targetWarn').textContent=audience?'仅操作 '+audience+' · 单独移动或放映会分队':'主队地图 · 仅公映席位收到画面与镜头记录';el('travel').disabled=picked===current||asPlayer
+ director(full)
+}
+async function nodeAct(action,map){
+ const route=action==='move'?planRoute():undefined
+ if(route&&route.length>1&&!confirm('按此路线移动并揭示沿途节点？\n'+routeLabel(route)))return
+ if(route&&!route.length)return warn('没有连通的路线')
+ const data=await api('atlas',{action,id:picked,rev:atlasData.rev,map,route,audience})
+ data.scope=atlasData.scope;mapSync(data)
+ if(action==='import')asPlayer=false
+ renderMap()
+}
+function exportMap(){
+ const {rev,scope,...m}=atlasData
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(m,null,2)],{type:'application/json'}));a.download='expedition.map.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)
+}
+el('mapFile').onchange=async e=>{
+ const f=e.target.files[0];e.target.value='';if(!f)return
+ if(f.size>60000)return warn('地图文件需小于 60 KB')
+ let m;try{m=JSON.parse(await f.text())}catch{return warn('无法读取地图 JSON')}
+ if(confirm('载入这张节点地图并替换本队当前探索进度？'))await nodeAct('import',m)
+}
+function positionMap(){
+ const w=640/zoom,h=376/zoom
+ cx=Math.max(w/2,Math.min(640-w/2,cx));cy=Math.max(h/2,Math.min(376-h/2,cy))
+ canvas.setAttribute('viewBox',[cx-w/2,cy-h/2,w,h].join(' '))
+}
+function centerMap(){zoom=1;cx=320;cy=188;positionMap()}
+function zoomMap(f){zoom=Math.max(1,Math.min(4,zoom*f));positionMap()}
+canvas.onwheel=e=>{e.preventDefault();zoomMap(e.deltaY<0?1.15:1/1.15)}
+function boundWindow(x=panel.offsetLeft,y=panel.offsetTop){
+ panel.style.left=Math.max(0,Math.min(innerWidth-panel.offsetWidth,x))+'px'
+ panel.style.top=Math.max(0,Math.min(innerHeight-panel.offsetHeight,y))+'px'
+}
+addEventListener('resize',()=>{if(!panel.hidden)boundWindow()})
+new ResizeObserver(()=>{if(!panel.hidden)boundWindow()}).observe(panel)
+for(const handle of [el('grip'),canvas]){
+ handle.onpointerdown=e=>{
+ if(e.target.closest('button,[data-node]'))return
+ const x=e.clientX,y=e.clientY,l=panel.offsetLeft,t=panel.offsetTop,a=cx,b=cy,scale=canvas.getScreenCTM().a
+ handle.setPointerCapture(e.pointerId)
+ handle.onpointermove=p=>{
+ if(!handle.hasPointerCapture(p.pointerId))return
+ if(handle===canvas){cx=a-(p.clientX-x)/scale;cy=b-(p.clientY-y)/scale;positionMap()}
+ else boundWindow(l+p.clientX-x,t+p.clientY-y)
+ }
+ }
+}
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.querySelector('dialog[open]')){if(!el('archive').hidden){el('archive').hidden=true;return}panel.hidden=true;el('pockets').hidden=true}})
+
+let libraryData,category='全部',chosen=null,libraryUrls=[],currentMember,previewSeq=0,libraryLoading=false
+const sayLib=t=>el('libMsg').textContent=t
+const sizeText=n=>n>=1048576?(n/1048576).toFixed(1)+' MB':Math.ceil(n/1024)+' KB'
+const imgTypes=/\.(png|webp|jpe?g)$/i
+function kindFor(name){
+ if(imgTypes.test(name))return '背景'
+ if(/\.(mp3|ogg|m4a|wav)$/i.test(name))return '音乐'
+ if(/map\.json$/i.test(name))return '地图'
+ if(/\.json$/i.test(name))return '规则'
+ if(/\.(pdf|docx|md|txt)$/i.test(name))return '手册'
+ return '其他'
+}
+function fileRead(f){return new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=()=>no(Error('文件读取失败'));r.readAsDataURL(f)})}
+async function openLibrary(){
+ if(!me.admin)return
+ const data=await api('units')
+ el('unitList').replaceChildren(...data.units.map(x=>new Option(x.name,x.id,false,x.id===data.current)))
+ el('library').showModal()
+ category='全部';el('searchFiles').value=''
+ await reloadLib()
+ sayLib(data.demo?'临时演示 · 关闭服务后素材清空':'仅 DM 可以浏览本团素材')
+}
+async function switchTeam(create){
+ if(libraryLoading)return sayLib('请等待上传完成')
+ if(!okToChange())return
+ try{
+ const r=await api('openUnit',{id:val('unitList'),name:val('newTeam'),create})
+ sessionStorage.setItem('seat',r.session)
+ location.replace('/play?library');if(location.search==='?library')location.reload()
+ }catch(e){sayLib(e.message)}
+}
+async function reloadLib(id){
+ libraryData=await api('library')
+ el('fileKind').replaceChildren(...libraryData.kinds.map(k=>new Option(k,k)))
+ el('bytes').textContent=libraryData.items.length+' 份素材 · '+sizeText(libraryData.items.reduce((a,x)=>a+x.bytes,0))+'（含归档和内置素材）'
+ drawTiles(id)
+}
+function drawTiles(id){
+ const {items,kinds}=libraryData
+ el('libMenu').replaceChildren()
+ function inCat(x,c){return c==='已归档'?x.archived:!x.archived&&(c==='全部'||x.kind===c)}
+ for(const k of ['全部',...kinds,'已归档'])button(el('libMenu'),k+'　'+items.filter(x=>inCat(x,k)).length,()=>{category=k;drawTiles();sayLib(k==='已归档'?'归档只整理列表，已引用的场景仍可使用。':'导入分类 · '+k)},k===category?'current':'')
+ const q=val('searchFiles').trim().toLowerCase()
+ const group=items.filter(x=>inCat(x,category)&&(x.name+' '+x.tags).toLowerCase().includes(q))
+ el('tiles').replaceChildren();thumbWatcher.disconnect()
+ for(const x of group){
+  const b=button(el('tiles'),'',()=>selectFile(x));b.dataset.asset=x.id
+  const a=document.createElement('div');a.className='thumb';a.textContent=x.kind
+  const name=document.createElement('span');name.textContent=x.name;b.title=x.name
+  const tag=document.createElement('small');tag.textContent=x.kind+' · '+sizeText(x.bytes)
+  b.append(a,name,tag)
+  if(x.mime.startsWith('image/'))thumbWatcher.observe(b)
+ }
+ if(!group.length)el('tiles').textContent='此处暂无匹配的素材。'
+ selectFile(group.find(x=>x.id===(id||chosen?.id))||group[0])
+}
+const thumbWatcher=new IntersectionObserver(entries=>{
+ for(const entry of entries)if(entry.isIntersecting){
+ const b=entry.target;thumbWatcher.unobserve(b)
+ asset(b.dataset.asset).then(url=>{const i=new Image();i.src=url;b.firstChild.replaceChildren(i)}).catch(()=>{})
+ }
+},{root:el('tiles')})
+function showFile(blob){const url=URL.createObjectURL(blob);libraryUrls.push(url);return url}
+el('library').onclose=()=>{previewSeq++;el('assetPic').replaceChildren();thumbWatcher.disconnect();libraryUrls.forEach(u=>URL.revokeObjectURL(u));libraryUrls=[]}
+async function selectFile(x){
+ const seq=++previewSeq
+ chosen=x;el('fileData').hidden=!x;el('assetPic').replaceChildren();el('libActions').replaceChildren()
+ if(!x)return
+ for(const b of el('tiles').children)b.classList.toggle('current',b.dataset.asset===x.id)
+ el('fileName').value=x.name;el('fileKind').value=x.kind;el('fileTags').value=x.tags;el('archiveFile').textContent=x.archived?'恢复':'归档'
+ const uses=desk.scenes.filter(s=>s.bg===x.id||s.objects.some(o=>o.id===x.id)).map(s=>s.title)
+ el('usage').textContent=uses.length?'场景引用 · '+uses.join('、'):'没有已保存的场景引用'
+ const action=(text,f)=>button(el('libActions'),text,f,'gold')
+ if(x.mime.startsWith('image/')){
+  action('设为背景',()=>usePicture(x,true));action('加入变量层',()=>usePicture(x,false))
+  const url=await asset(x.id);if(seq!==previewSeq)return
+  const i=new Image();i.src=url;el('assetPic').append(i)
+ }else if(x.mime.startsWith('audio/')||x.mime.startsWith('video/')){
+  const audio=x.mime.startsWith('audio/')
+  if(audio)action('全团播放',async()=>{await controlSong(x.id,0,true,true);el('library').close();enableSound()})
+  const blob=await api('readFile',{id:x.id});if(seq!==previewSeq)return
+  const p=document.createElement(audio?'audio':'video');p.controls=true;p.src=showFile(blob);el('assetPic').append(p)
+ }else{
+  el('assetPic').textContent=x.kind+' · '+sizeText(x.bytes)
+  if(x.mime==='application/json'&&x.kind==='地图')action('载入节点地图',async()=>{
+   try{const m=JSON.parse((await (await api('readFile',{id:x.id})).text()).replace(/^\uFEFF/,''))
+   if(confirm('将替换当前地图和探索进度。已保存需要保留的进度吗？')){await nodeAct('import',m);el('library').close();openAtlas()}}catch(e){sayLib(e.message)}
+  })
+  if(x.mime==='application/json'&&x.kind==='规则')action('应用骰袋规则',async()=>{
+   try{const rule=JSON.parse(await (await api('readFile',{id:x.id})).text());if(confirm('应用到当前团的房间骰袋？')){await api('rule',{rule});sayLib('房间骰袋规则已更新')}}catch(e){sayLib(e.message)}
+  })
+ }
+}
+function usePicture(x,bg){
+ if(bg)draft.bg=x.id
+ else{
+ if(draft.objects.length>=20)return sayLib('本幕已达到 20 个变量')
+ selected=draft.objects.push({id:x.id,name:x.name.replace(/\.[^.]+$/,'').slice(0,40),x:50,y:50,h:57,on:true})-1
+ }
+ mark();list();paint();el('library').close()
+}
+async function saveFile(toggle){
+ try{const x=await api('editFile',{id:chosen.id,name:val('fileName'),kind:val('fileKind'),tags:val('fileTags'),archived:toggle?!chosen.archived:chosen.archived})
+ await reloadLib(x.id);sayLib('已保存')}catch(e){sayLib(e.message)}
+}
+async function downloadFile(){
+ const x=chosen,a=document.createElement('a')
+ a.href=showFile(await api('readFile',{id:x.id}));a.download=x.name;a.click()
+}
+async function saveMap(){
+ try{const x=await api('atlasSnapshot');category='地图';el('searchFiles').value='';await reloadLib(x.id);sayLib(x.duplicate?'当前进度已在库中':'地图与探索进度已保存')}catch(e){sayLib(e.message)}
+}
+el('filesInput').onchange=async e=>{
+ const files=Array.from(e.target.files);e.target.value='';if(!files.length||libraryLoading)return
+ const target=category;let ok=0,dups=0,err=[],id
+ libraryLoading=true;el('importFiles').disabled=true
+ try{
+ for(const [i,f] of files.entries()){
+ sayLib('导入 '+(i+1)+' / '+files.length+' · '+f.name)
+ try{
+ if(f.size>33554432)throw Error('超过 32 MB')
+ const x=await api('storeFile',{name:f.name,kind:libraryData.kinds.includes(target)?target:kindFor(f.name),tags:'',src:await fileRead(f)})
+ x.duplicate?dups++:ok++;id=x.id
+ }catch(e){err.push(f.name+' '+e.message)}
+ }
+ category='全部';el('searchFiles').value='';await reloadLib(id)
+ sayLib('新增 '+ok+' 份 · 重复 '+dups+' 份 '+err.join('、'))
+ }finally{libraryLoading=false;el('importFiles').disabled=false}
+}
+function teamDraw(rows){
+ el('teamRows').replaceChildren()
+ if(!rows.length)el('teamRows').textContent='等待玩家加入。'
+ for(const p of rows){
+  const r=document.createElement('div');r.className='member'
+  const line=document.createElement('div');line.className='row'
+  const name=document.createElement('span');name.className='grow';name.textContent=(p.online?'● ':'○ ')+p.name+(!me.admin&&p.name===me.name?' · 我':'')
+  const hp=document.createElement('small');hp.textContent=p.hp===null?'':p.hp+' / '+p.max
+  line.append(name,hp)
+  if(me.admin)button(line,'编辑',()=>{currentMember=p;el("dropMember").hidden=p.online;el('memberName').textContent=p.name;el('life').value=p.hp??'';el('maxlife').value=p.max??'';el('publicState').value=p.status;el('editMember').showModal()})
+  if(me.admin&&p.seat)button(line,'撤销席位',()=>confirmRevoke(p))
+  r.append(line)
+  if(p.hp!==null){
+   const tr=document.createElement('div');tr.className='track';const pct=document.createElement('span')
+   pct.style.width=100*p.hp/p.max+'%';pct.style.background=p.hp*2<=p.max?'#ee9069':'var(--green)';tr.append(pct);r.append(tr)
+  }
+  const extra=desk.system==='mother'?' · 检定压力 +'+(Object.hasOwn(desk.pressure||{},p.name)?desk.pressure[p.name]:0):''
+  const detail=document.createElement('small');detail.textContent=p.status+extra+(p.continuity?' · '+p.continuity:'')+'　'+(p.online?'在线':'离线');r.append(detail);el('teamRows').append(r)
+  if(!me.admin&&p.name===me.name){
+   el('personalState').textContent=p.status+extra
+   if(p.hp===null){const first=el('info').firstElementChild;first.querySelector('.stat').lastChild.textContent='未填写';first.querySelector('.track span').style.width='0%'}
+   if(p.hp!==null){const first=el('info').firstElementChild;first.querySelector('.stat').lastChild.textContent=p.hp+' / '+p.max;first.querySelector('.track span').style.width=100*p.hp/p.max+'%'}
+  }
+ }
+}
+function confirmRevoke(p){
+ const box=el('kick81')
+ el('kickNote').textContent=p.name+'　/　'+p.continuity
+ el('kickWarn').textContent=p.continuity==='未设续接'?'该玩家尚未设置续接口令，撤销后无法自行找回原卡。':'续接口令保持有效。'
+ el('kickNow').onclick=async()=>{
+  el('kickNow').disabled=true
+  try{await api('revoke',{id:p.seat});box.close();await sync();warn('已撤销 '+p.name+' 的席位')}
+  catch(e){el('kickWarn').textContent=e.message}
+  finally{el('kickNow').disabled=false}
+ }
+ box.showModal()
+}
+async function changeMember(remove=false){
+ try{await api('party',{remove,before:currentMember,name:currentMember.name,hp:val('life')===''?null:+val('life'),max:val('maxlife')===''?null:+val('maxlife'),status:val('publicState')});el('editMember').close();await sync()}
+ catch(e){el('memberName').textContent=currentMember.name+' · '+e.message}
+}
+const styles=[
+ ['gas','COC · 1920 年代｜煤气灯','#162827','#e9be73','#76c2ae','city'],
+ ['noir','COC · 1940 年代｜黑色电影','#23242a','#f39476','#bab6a5','city'],
+ ['arc','DND · 中古奇幻｜炉火旅店','#302018','#fac275','#b89760','tower'],
+ ['jade','东方奇谭 · 古代｜青山','#142b26','#f2c295','#81b893','hill'],
+ ['delta','绿三角 · 1990 年代｜旧终端','#102419','#c7d877','#779d54','radar'],
+ ['orbit','母舰 · 深空｜轨道舱','#0c1b32','#ff9654','#5eafcb','planet'],
+ ['dream','幻梦境 · 超现实｜紫月','#1a1430','#eda8fb','#906bca','tower'],
+ ['ice','极地调查 · 1930 年代｜冰海','#162e42','#ffd98a','#8bb9d2','hill']]
+function sky(canvas,row){
+ const [,title,dark,light,mid,kind]=row,c=canvas.getContext('2d')
+ const rect=(x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(Math.floor(x),Math.floor(y),w,h)}
+ rect(0,0,144,34,dark)
+ for(let i=1;i<=48;i++)rect(i*67%144,(i*i*7+13*i)%29,1,1,mid)
+ const disk=(x,y,r,col)=>{for(let i=-r;i<=r;i++){const a=Math.floor(Math.sqrt(r*r-i*i));rect(x-a,y+i,2*a+1,1,col)}}
+ disk(111,12,kind==='planet'?10:7,light)
+ if(row[0]==='noir'){
+  for(let x=0;x<144;x+=12){const y=5+(x*7)%17;rect(x,y,11,34-y,mid);rect(x+1,y,10,34-y,dark);for(let k=0;k<3;k++)rect(x+2,y+3+k*4,4,1,mid)}
+  rect(41,4,2,30,light);rect(27,6,17,1,light);rect(29,7,6,4,light)
+  for(let i=0;i<68;i++)rect(i*47%144,i*29%34,1,2,mid)
+ }else if(row[0]==='dream'){
+  disk(78,17,12,light);disk(83,14,11,dark)
+  for(let x=0;x<144;x+=3){const y=25+Math.sin(x/6)*2;rect(x,y,3,10,mid);rect(x,y+3,3,8,dark)}
+  for(const x of [20,40,119,131]){rect(x,13,4,17,mid);rect(x-1,10,6,3,light);rect(x+1,6,2,4,light)}
+ }else if(row[0]==='ice'){
+  for(let x=0;x<144;x++){const y=21+6*Math.sin(x/12)+2*Math.cos(x/6);rect(x,y,1,34,mid);rect(x,y,1,2,light)}
+  rect(0,28,144,6,dark);rect(50,25,24,4,light);rect(54,21,12,5,mid);rect(58,16,2,5,mid);rect(36,31,44,1,mid)
+ }else if(kind==='planet'){for(let i=0;i<48;i++)rect(86+i,18-i/4,2,2,mid);rect(28,15,31,4,mid);rect(42,8,4,16,light);rect(20,12,8,10,mid);rect(59,12,8,10,mid)}
+ else if(kind==='radar'){
+ for(let r=5;r<=15;r+=5)for(let t=0;t<180;t++){const a=t*Math.PI/90;rect(41+r*Math.cos(a),17+r*Math.sin(a),1,1,mid)}
+ rect(3,17,80,1,mid);rect(41,2,1,30,mid);for(let i=0;i<16;i++)rect(41+i,17-i*.6,1,1,light);rect(49,11,2,2,light)
+ }else if(kind==='hill'){
+ for(let x=0;x<144;x++){const y=22+6*Math.sin(x/12)+3*Math.cos(x/6);rect(x,y,1,34,mid);rect(x,y+3+3*Math.cos(x/9),1,34,dark)}
+ rect(18,27,100,1,light);rect(38,30,65,1,mid)
+ }else{
+ for(let i=0;i<15;i++){
+ const y=12+(i*11%13);rect(i*10,y,9,34-y,mid);rect(i*10+1,y+1,8,34-y,dark)
+ if(kind==='tower'&&i%3===0)for(let j=0;j<6;j++)rect(i*10+j,y-j,10-j*2,1,mid)
+ for(let j=0;j<3;j++)rect(i*10+3,y+3+4*j,2,2,j===1?light:mid)
+ }}
+}
+function themes(){
+ el('samples').replaceChildren()
+ for(const row of styles){
+ const b=button(el('samples'),'',async()=>{await api('skin',{theme:row[0]});el('skins').close();await sync()},desk.theme===row[0]?'current':'')
+ const canvas=document.createElement('canvas');canvas.width=144;canvas.height=34;sky(canvas,row)
+ const caption=document.createElement('span');caption.textContent=row[1];b.append(canvas,caption)
+ }
+ el('skins').showModal()
+}
+const player=el('song')
+const seen11=new Set(),playing11=new Set()
+function volume11(){
+ for(const a of playing11){a.muted=player.muted;a.volume=player.volume}
+}
+let lastFX11
+async function play11(fx){
+ lastFX11=fx.key
+ const note=status=>{
+  if(lastFX11!==fx.key)return
+  el('mixer11').textContent='调音 ♪'
+  el('recent11').textContent='最近音效 · '+fx.name+' · '+status
+ }
+ note('载入中')
+ if(!enabled||player.muted||!player.volume){note(enabled?'本机静音，已跳过':'本机未启用，已跳过');return}
+ try{
+  const blob=await api('effect',{key:fx.key})
+  if(!enabled||player.muted||!player.volume)return note('已跳过')
+  const src=URL.createObjectURL(blob),a=new Audio(src)
+  playing11.add(a);volume11()
+  const finish=()=>{if(playing11.delete(a)){a.pause();URL.revokeObjectURL(src)}}
+  a.onended=()=>{note('已播完');finish()}
+  a.onerror=()=>{note('解码失败');finish()}
+  setTimeout(()=>{if(playing11.has(a)){note('已达 30 秒上限');finish()}},30000)
+  try{await a.play();note('播放中')}catch(e){finish();throw e}
+ }catch(e){note('未播放 · '+e.message)}
+}
+function effects11(hits,initial){
+ for(const fx of hits){
+  if(seen11.has(fx.key))continue
+  seen11.add(fx.key)
+  if(!initial)play11(fx)
+ }
+ for(const key of seen11)if(!hits.some(f=>f.key===key))seen11.delete(key)
+}
+let musicState,enabled=false,received=0,soundSeq=0
+function musicTime(){return (musicState?.offset||0)+(musicState?.playing?(performance.now()-received)/1000:0)}
+function align(){
+ if(!musicState?.id||!player.duration||!Number.isFinite(player.duration))return
+ const pos=musicTime()%player.duration
+ if(Math.abs(player.currentTime-pos)>1.7||!musicState.playing)player.currentTime=pos
+ el('seek').value=Math.floor(pos/player.duration*1000)
+}
+function audible(){
+ if(!enabled||!musicState?.playing||!player.getAttribute('src'))return
+ align();player.play().catch(err=>{if(err.name==='AbortError')return;enabled=false;el('enable').textContent='启用声音';soundLabel()})
+}
+function enableSound(){
+ enabled=true;player.muted=false;el('enable').textContent='静音';audible()
+}
+function toggleSound(){
+ if(!enabled||player.muted)return enableSound()
+ player.muted=true;el('enable').textContent='取消静音'
+}
+async function updateMusic(m){
+ const old=musicState
+ musicState=m;received=performance.now()
+ el('musicbar').hidden=!m.id
+ el('ready11').hidden=!!m.id;soundLabel()
+ el('transport11').hidden=!m.id
+ el('mixTitle').textContent=m.name||''
+ if(!m.id){
+ if(old?.id){soundSeq++;player.pause();player.removeAttribute('src');player.load()}
+ return
+ }
+ el('songName').textContent=(m.playing?'♫ ':'Ⅱ ')+m.name
+ el('pauseSong').textContent=m.playing?'暂停':'继续'
+ if(!m.playing)player.pause()
+ if(old?.id!==m.id){el('pulse10').textContent=enabled?'载入中':'等待启用'
+ const id=++soundSeq
+ const {url}=await api('listen',{id:m.id})
+ if(id!==soundSeq)return
+ player.src=url;player.load()
+ }
+ align()
+ if(musicState.playing&&player.paused)audible()
+ soundLabel()
+}
+function soundLabel(){
+ el('ready11').textContent=!enabled?'启用声音':player.muted?'取消静音':'静音'
+ el('pulse10').textContent=!musicState?.playing?'房间已暂停':!enabled?'本机未启用':player.muted||!player.volume?'本机静音':player.paused?'正在缓冲':'播放 '+Math.floor(player.currentTime)+' 秒'
+}
+player.ontimeupdate=player.onpause=player.onplaying=player.onvolumechange=()=>{volume11();soundLabel()}
+player.volume=.45;player.onloadedmetadata=()=>{align();audible()}
+player.onerror=()=>{if(player.hasAttribute('src'))warn('音频暂时无法播放，请检查格式或重新选曲')}
+async function controlSong(id,offset,playing,everyone=false){
+ const m=await api('sound',id?{id,offset,playing,everyone}:{op:'stop'})
+ await updateMusic(m)
+}
+el('seek').onchange=()=>{if(me.admin&&player.duration)controlSong(musicState.id,player.duration*val('seek')/1000,musicState.playing)}
+el('pauseSong').onclick=()=>controlSong(musicState.id,player.duration?musicTime()%player.duration:musicTime(),!musicState.playing)
+
+async function sync(){
+ if(reading)return
+ reading=true
+ try{
+ const prev=desk,next=await api('desk',me.admin&&prev?{knownRev:prev.rev,audience}:{})
+ if(me.admin&&!next.scenes){next.scenes=prev.scenes;next.rooms=prev.rooms;next.notes=prev.notes}
+ if(me.admin&&audience!==next.audience){audience='';dirty=false;warn('原对象已离线，请重新选择放映对象');discardOnSync=true}
+ desk=next;if(JSON.stringify(prev?.clock)!==JSON.stringify(next.clock)||JSON.stringify(prev?.people)!==JSON.stringify(next.people))renderTime();if(el("crew7").open)crewStatus();mapSync(next.atlas);if(!prev&&next.system==='mother'){mode('mother');el('info').hidden=true;el('portrait').querySelector('small').textContent='母舰 1E · 乘组';el('personalState').textContent='已登船'}
+ if(JSON.stringify(prev?.inventory)!==JSON.stringify(next.inventory)||prev?.rev!==next.rev||JSON.stringify(prev?.scene.objects)!==JSON.stringify(next.scene.objects)){el('bagMsg').textContent='';drawBag()}
+ if(prev&&prev.rev===desk.rev&&JSON.stringify(me.admin?prev.projected:prev.scene.objects)!==JSON.stringify(me.admin?desk.projected:desk.scene.objects)){
+  if(me.admin){if(!dirty)paint()}else discard()
+ }
+ if(JSON.stringify(prev?.party)!==JSON.stringify(next.party))destinations()
+ if(JSON.stringify(prev?.requests)!==JSON.stringify(next.requests)){renderChecks();feed()}
+ if(JSON.stringify(prev?.party)!==JSON.stringify(next.party)||JSON.stringify(prev?.pressure)!==JSON.stringify(next.pressure))teamDraw(next.party)
+ if(next.theme&&document.body.dataset.skin!==next.theme){
+ document.body.dataset.skin=next.theme
+ const row=styles.find(r=>r[0]===next.theme)
+ if(row){sky(el('landscape'),row);el('landscape').title=row[1];el('themeLabel').textContent=row[1].split('｜').pop()}
+ }
+ if(next.music)updateMusic(next.music)
+ effects11(next.effects||[],!prev)
+ if(!prev||prev.rev!==desk.rev||discardOnSync||prev.personal!==desk.personal){discardOnSync=false;if(!dirty)discard();else warn('其他主持窗口已切幕，点还原加载')}
+ if(JSON.stringify(prev?.events)!==JSON.stringify(desk.events)||prev?.pin!==desk.pin||prev?.at!==desk.at)feed()
+ drawLocation()
+ if(!el('archive').hidden&&loadedSeq!==next.latest)await fetchLog()
+ el('status').textContent='● 0.14.1 已连接'
+  }catch(e){if(e.expired)return;el('status').textContent='连接中断';throw e}finally{reading=false}
+}
+let audience='',discardOnSync=false,lastAudience=''
+async function selectSeat(name){
+ el('audience').value=audience
+ if(audience===name||!okToChange())return
+ while(reading)await new Promise(r=>setTimeout(r,20))
+ audience=name;dirty=false;discardOnSync=true;panel.hidden=true
+ await sync()
+}
+async function rejoin(onlyLens,approved=false){
+ if(!audience||!okToChange())return
+ if(!onlyLens&&!approved){
+  el('joinNote').textContent='让 '+audience+' 返回主队位置并同步公映？个人足迹与探索进度不会加入主队。'
+  el('joinOK').onclick=()=>{el('joinConfirm').close();rejoin(false,true)}
+  el('joinConfirm').showModal();return
+ }
+ while(reading)await new Promise(r=>setTimeout(r,20))
+ await api('regroup',{audience,onlyLens})
+ dirty=false;discardOnSync=true;audience='';await sync()
+}
+function drawSeats(){
+ const sig=JSON.stringify([desk.people,audience,desk.isApart,desk.personal])
+ if(sig===lastAudience)return
+ lastAudience=sig
+ el('audience').replaceChildren(new Option('主队 · 公映',''),...desk.people.map(p=>new Option(p.name,p.name)))
+ el('audience').value=audience
+ el('seatInfo').replaceChildren()
+ for(const p of desk.people)button(el('seatInfo'),p.name+' · '+p.place+(p.lens?' / 私映 '+p.lens:p.apart?' / 分队':' / 主队'),()=>selectSeat(p.name),p.name===audience?'current':'')
+ el('rejoin').hidden=!desk.isApart;el('unlens').hidden=!desk.personal
+ el('dispatch').classList.toggle('private',!!audience)
+ el('travel').textContent=audience?'移动 '+audience:'移动主队'
+ el('publish').textContent=audience?'仅放给 '+audience:'放映给玩家'
+ el('air3').textContent=audience?'仅给 '+audience:'仅放映'
+}
+function drawLocation(){
+ if(!atlasData)return
+ const pos=atlasData.nodes.find(n=>n.id===atlasData.current)
+ el('location3').textContent=(desk.isApart?(me.admin?audience:'我')+' · 分队':'主队')+' · '+pos.name+'　 /　'+(desk.personal?'个人镜头':'公映')+' · '+desk.scene.title
+ if(me.admin)drawSeats()
+ el('dir3').textContent=me.admin?'地图导演台':'地图与轨迹'
+}
+function planRoute(){
+ const {current,edges,known}=atlasData
+ for(const restrict of [true,false]){
+  const q=[[current,[]]],seen=new Set([current])
+  for(const [v,path] of q){
+   if(v===picked)return path
+   for(const e of edges)if(e.includes(v))for(const w of e){
+    if(seen.has(w)||(restrict&&w!==picked&&!known.includes(w)))continue
+    seen.add(w);q.push([w,[...path,w]])
+   }
+  }
+ }
+ return []
+}
+const nodeName=id=>atlasData.nodes.find(n=>n.id===id)?.name||'雾区'
+const routeLabel=path=>[atlasData.current,...path].map(nodeName).join(' → ')
+function director(full){
+ el('directorTools').hidden=!full
+ let trail=atlasData.trail||[]
+ if(asPlayer&&me.admin)trail=trail.slice(trail.findLastIndex(id=>!atlasData.known.includes(id))+1)
+ const path=full?planRoute():[]
+ el('roadText').textContent=full&&picked!==atlasData.current?(path.length?'待移动　'+routeLabel(path):'无通路'):'足迹　'+trail.map(nodeName).join(' → ')
+ if(!full)return
+ const select=el('placeScene'),n=el('stateNote'),memory=desk.rooms?.[picked]
+ const same=n.dataset.room===picked
+ const prev=same?select.value:''
+ select.replaceChildren()
+ if(memory?.scene?.node===picked)select.add(new Option('上次 · '+memory.scene.title,'last'))
+ desk.scenes.forEach((s,i)=>{if(s.node===picked)select.add(new Option((i+1)+'　'+s.title,i))})
+ if(prev&&Array.from(select.options).some(x=>x.value===prev))select.value=prev
+ if(!select.length)select.add(new Option('尚无关联镜头',''))
+ el('cue3').disabled=el('air3').disabled=!select.value
+ n.dataset.room=picked
+ if(!same||document.activeElement!==n)n.value=desk.notes?.[picked]||''
+}
+async function writeNote(){
+ const id=picked,note=val('stateNote'),rev=baseRev
+ if(desk.rev!==baseRev)return warn('请先还原镜头再更新')
+ await api('director',{rev:desk.rev,id,note})
+ const x=await api('desk',{audience})
+ if(x.rev!==rev+1)return warn('另一主持窗口已更新，请刷新')
+ desk=x;baseRev=x.rev;warn('已保存 '+nodeName(id)+' 的状态')
+}
+async function cue(air){
+ if(!okToChange())return
+ const v=val('placeScene')
+ if(!v)return
+ if(v==='last'){
+  const m=desk.rooms[picked]
+  if(desk.scenes[m.at]?.node!==picked)return warn('原镜头已改属其他地点，请另选')
+  load(m.scene,m.at)
+ }else load(desk.scenes[+v],+v)
+ if(air)await publish()
+ else panel.hidden=true
+}
+function gotoParty(){
+ picked=atlasData.current;asPlayer=false;renderMap()
+ if(!val('placeScene'))return openAtlas()
+ el('placeScene').selectedIndex=0;cue(false)
+}
+let records=[],loadedSeq=-1,loadingLog=null
+function fetchLog(){
+ if(loadingLog)return loadingLog
+ loadingLog=(async()=>{
+  let before,added=[]
+  do{
+   const page=await api('history',{before})
+   added.push(...page.filter(x=>x.seq>loadedSeq))
+   if(page.length<250||page.at(-1).seq<=loadedSeq)break
+   before=page.at(-1).seq
+  }while(true)
+  records=added.concat(records);loadedSeq=records[0]?.seq||0
+  showLog(true)
+ })().finally(()=>loadingLog=null)
+ return loadingLog
+}
+function showLog(keep=false){
+ const root=el('past'),height=root.scrollHeight,y=root.scrollTop,q=val('searchLog').trim().toLowerCase(),kind=val('logType')
+ root.replaceChildren()
+ for(const r of records){
+  if(kind&&kind!==r.kind||q&&!(r.name+' '+r.msg).toLowerCase().includes(q))continue
+  const a=document.createElement('article'),b=document.createElement('b')
+  if(r.kind==='掷骰')a.className='roll'
+  b.textContent=eventMark(r)+r.name+(r.kind==='事件'&&r.name.startsWith('事件 · ')?'':' · '+r.kind)+'　'+r.stamp.slice(-8)
+  a.append(b,document.createElement('br'),r.msg);root.append(a)
+ }
+ root.scrollTop=keep&&y>15?y+root.scrollHeight-height:0
+}
+async function openLog(){el('archive').hidden=false;await fetchLog()}
+async function downloadLog(){
+ await fetchLog()
+ const a=document.createElement('a')
+ const txt=records.slice().reverse().map(r=>[r.stamp,eventMark(r).trim(),r.kind,r.kind==='事件'?r.name.replace(/^事件 · /,''):r.name,r.msg].join('  ')).join('\n')
+ a.href=URL.createObjectURL(new Blob(['\ufeff',txt],{type:'text/plain;charset=utf-8'}))
+ a.download=me.admin?'主持实录-含私密记录.txt':'玩家实录.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+}
+el('say3').onsubmit=async e=>{e.preventDefault();await api('intent',{text:val('line3')});el('line3').value='';await sync()}
+el('historyGrip').onpointerdown=e=>{
+ const t=e.currentTarget,p=el('archive'),x=e.clientX-p.offsetLeft,y=e.clientY-p.offsetTop
+ t.setPointerCapture(e.pointerId)
+ t.onpointermove=v=>{if(t.hasPointerCapture(v.pointerId)){p.style.left=Math.max(0,Math.min(innerWidth-p.offsetWidth,v.clientX-x))+'px';p.style.top=Math.max(0,Math.min(innerHeight-p.offsetHeight,v.clientY-y))+'px'}}
+}
+async function saveSlot(op,id){
+ if(op==='restore'&&!confirm('回到此存档？当前进度会自动备份，未保存的编辑会丢失。'))return
+ if(op==='save'&&dirty)return el('saveInfo').textContent='先点「仅保存」保存当前编辑。'
+ try{
+ const list=await api('checkpoint',{op,id,rev:desk.rev,label:val('saveName')})
+ if(op==='restore')return location.reload()
+ if(!el('saves3').open)el('saves3').showModal()
+ el('saveInfo').textContent=op==='save'?'已存档':'最近 50 个存档'
+ el('slots3').replaceChildren()
+ for(const x of list){
+  const row=document.createElement('div'),label=document.createElement('span')
+  row.className='row';label.className='grow';label.textContent=x.label+'　'+x.stamp
+  row.append(label);button(row,'读档',()=>saveSlot('restore',x.id));el('slots3').append(row)
+ }
+ }catch(e){el('saveInfo').textContent=e.message;warn(e.message)}
+}
+function destinations(){
+ if(!me.admin)return
+ const dest=el('dest'),v=dest.value
+ dest.replaceChildren(new Option('选择玩家',''),new Option('全体在线玩家','*'),...desk.party.filter(x=>x.online).map(x=>new Option(x.name,x.name)))
+ dest.value=v
+}
+async function askRoll(){
+ const btn=el('issue'),player=val('dest'),label=val('whyRoll').trim()
+ if(!player||!label)return warn('请选择玩家并填写检定目的')
+ const spec={type,pool,base:+val('motherBase'),training:+val('training'),edge:+val('edge'),mod:+val('mod'),skill:+val('skill'),level:el('difficulty').selectedIndex,bonus:+val('bonus')}
+ btn.disabled=true
+ try{await api('challenge',{op:'ask',action:ask14?.action,label,player,all:!ask14&&player==='*',hidden:el('secret').checked,spec});if(ask14)link14(null);el('whyRoll').value='';await sync();warn('已发起检定，可在原行动旁撤销关联检定')}
+ finally{btn.disabled=false}
+}
+async function reqAction(op,id,btn){
+ if(btn)btn.disabled=true
+ try{await api('challenge',{op,id});await sync();if(op==='roll')warn('已掷骰，结果按主持人指定范围显示')}
+ finally{if(btn)btn.disabled=false}
+}
+function renderChecks(){
+ const list=desk.requests||[],root=el('checkList'),n=list.filter(x=>!x.result).length
+ root.replaceChildren();el('checks').hidden=!list.length
+ el('checkTitle').textContent=me.admin?'检定进度　待投 '+n+'　已投 '+(list.length-n):'主持人请求检定　'+n
+ for(const x of [...list].sort((a,b)=>Number(!!a.result)-Number(!!b.result))){
+  const row=document.createElement('div'),txt=document.createElement('span'),title=document.createElement('b')
+  row.className='row';title.textContent=(x.hidden?'[暗投] ':'')+(me.admin?x.player+' · ':'')+x.label
+  if(x.origin)txt.append(x.origin,document.createElement('br'));txt.append(title,document.createElement('br'),x.result||x.summary);row.append(txt)
+  if(!x.result){const b=button(row,me.admin?'撤销':x.hidden?'暗投给主持人':'掷骰',()=>reqAction(me.admin?'cancel':'roll',x.id,b),me.admin?'':'gold')}
+  root.append(row)
+ }
+}
+function openResume(){
+ const locked=!!me.locked
+ el('restore8').reset()
+ el('message8').textContent=''
+ el('head8').textContent=locked?'找回乘组身份':me.bound?'更换续接口令':'启用角色续接'
+ el('role8').textContent=me.unit+'　/　'+me.name
+ el('tip8').textContent=locked?'新席位已获准进入。输入之前设置的口令，恢复人物卡、背包和个人实录。':'下次凭本团同名新邀请、主持人批准与此口令续接。换设备前请先保存人物卡。个人镜头和分队地图不会保留。'
+ el('oldRow8').hidden=!locked&&!me.bound
+ el('newRows8').hidden=locked
+ el('cancel8').textContent=locked?'退出席位':'取消'
+ el('submit8').textContent=locked?'验证并入团':me.bound?'更新口令':'启用续接'
+ el('resume8').showModal()
+ el(locked||me.bound?'old8':'new8').focus()
+}
+el('resume8').oncancel=e=>{if(me.locked)e.preventDefault()}
+el('resume8').onclose=()=>el('restore8').reset()
+el('cancel8').onclick=async()=>{
+ if(!me.locked)return el('resume8').close()
+ await api('leave');sessionStorage.removeItem('seat');location.replace('/')
+}
+el('restore8').onsubmit=async e=>{
+ e.preventDefault()
+ const op=me.locked?'unlock':me.bound?'rotate':'bind'
+ if(!me.locked&&val('new8')!==val('repeat8')){el('message8').textContent='两次输入不一致';return}
+ el('submit8').disabled=el('cancel8').disabled=true
+ try{
+  await api('continuity',{op,current:val('old8'),next:val('new8')})
+  el('restore8').reset()
+  if(me.locked)return location.reload()
+  me.bound=true;el('resumeBtn').textContent='已设续接';el('resume8').close()
+  warn(op==='bind'?'已启用角色续接':'续接口令已更新')
+ }catch(err){el('message8').textContent=err.message;el('old8').value=''}
+ finally{el('submit8').disabled=el('cancel8').disabled=false}
+}
+async function init(){
+ if(!key)return location.replace('/')
+ me=await api('state');if(me.pending)return location.replace('/')
+ sessionStorage.setItem('seat',key)
+ if(me.locked){
+  el('start').hidden=true
+  setInterval(async()=>{try{if(!(await api('state')).locked)location.reload()}catch(e){if(!e.expired)el('message8').textContent=e.message}},4000)
+  return openResume()
+ }
+ if(me.bound)el('resumeBtn').textContent='已设续接'
+ document.body.classList.toggle('dm',me.admin)
+ document.title=me.admin?'DM · 幻梦境放映台':'PL · 幻梦境探索'
+ el('unitName').textContent=me.unit||''
+ el('seek').disabled=!me.admin
+ document.querySelector(me.admin?'aside.dmOnly':'aside.plOnly').append(el('teamBlock'))
+ if(me.admin)el('askBox').after(el('checks'))
+ else document.querySelector('aside.plOnly').prepend(el('checks'))
+ el('role').textContent=me.admin?'DM  主持台':'PL  探索中';el('who').textContent=el('name').textContent=me.name
+ 
+ el('info').innerHTML=[['生命 HP',11,11,'#d97962'],['理智 SAN',60,99,'#61bfaa'],['魔法 MP',12,12,'#78a1d9']].map(([n,v,m,c])=>'<div><div class=stat><small>'+n+'</small>'+v+' / '+m+'</div><div class=track><span style="width:'+100*v/m+'%;background:'+c+'"></span></div></div>').join('')
+ dice();await sync();el('start').hidden=true;el('app').hidden=false;if(autoMap)openAtlas();if(openOnStart&&me.admin)openLibrary();setInterval(sync,950)
+}
+init()
+</script></html>

@@ -1,0 +1,10 @@
+<!doctype html><html lang=zh><meta charset=utf-8><title>幻梦境 · 宇14 · 主持监控室</title>
+<style>body{margin:3vw;background:#071321;color:#dde7ed;font:16px/1.65 system-ui}header{color:#78cbee;letter-spacing:3px}button{color:#bcdeed;background:#112738;border:1px solid #406888;padding:9px 16px;margin:3px;font:inherit;cursor:pointer}button.on,h1{color:#ffaf69}button.on{border-color:currentColor}section{display:grid;grid-template-columns:1fr 1fr;gap:12px}img{width:100%}a{color:#85ecda}small{color:#91b9c6}</style>
+<header>幻梦境　 /　 母舰 1E　 /　 宇普西龙 14 号站</header><h1>食堂 · 主持监控室</h1>
+<p>主持台 → 监控室。上方查看全团进度，下方对照每席镜头、图片加载、音量和最近音效。点图看原始截图。</p><nav></nav><p id=msg></p><section><div id=left></div><div id=right></div></section>
+<p>画面按事件配对，采样时间不同。点图看原始截图。预登录后，各席位只看自己画面，用键鼠操作。独立监督复核截图和动作。</p>
+<small>0.17 快捷收藏　/　0.18 监控室　·　隔离排演。画面由游戏图层重建，浏览器报告加载与播放状态。无法验证扬声器、耳机或玩家注意力。</small>
+<script>const names={DM:'主持人',PL:'林岚',PL2:'方屿'}
+function show(box,[v,r,n]){const url='work/v'+v+'/'+r+'/'+r+n+'.png'
+box.innerHTML=(v===181?'0.18.1':'0.'+v)+'　'+names[r]+'　#'+n+'<a target="_blank" href="'+url+'"><img src="'+url+'"></a>'}
+for(const [t,a,b,m] of [["开场",[18,"DM",4],[18,"PL2",0],"开场 00:00。两席都在食堂，人物状态与声音开关各自独立。"],["修复后 · 监控室",[181,"DM",13],[181,"PL",7],"0.18.1　监控室保持打开时，底部直接收到私回和公开发言。林岚未启用声音，不再显示播放秒数。"],["私回隔离",[181,"DM",13],[181,"PL2",20],"方屿只看到公开的「林岚已核对」，未见磁带和私回。"],["两个音频结果",[18,"DM",10],[18,"PL2",10],"00:05　方屿播放站内循环，舱门三响已播完。林岚未启用，音效已跳过。旧版误显示未启用席位的进度秒数，已在复测版移除。"],["定向展示",[18,"DM",14],[18,"PL",8],"仅林岚收到磁带，方屿仍见虎斑猫。主队的下一事件仍是 00:10。"],["两席对照",[18,"PL",9],[18,"PL2",16],"同一幕中，临时覆盖只改变一个席位。"],["撤回与停乐",[18,"DM",21],[18,"DM",23],"撤回后双猫。第 10 分钟公映蓝带，配乐停止，日程剩余归零。"],["发现问题",[18,"DM",19],[18,"DM",20],"0.18　桌面记录收到私回，监控室却还显示开局报到。"],["快捷收藏",[17,"DM",8],[17,"DM",15],"0.17　收藏缩略图支持 Alt+1 到 Alt+4。仅打开预览，每次都要选接收人。"]]){const x=document.createElement('button');x.textContent=t;x.onclick=()=>{document.querySelectorAll('button').forEach(y=>y.className='');x.className='on';document.getElementById('msg').textContent=m;show(document.getElementById('left'),a);show(document.getElementById('right'),b)};document.querySelector('nav').append(x)}document.querySelectorAll('button')[1].click()</script>

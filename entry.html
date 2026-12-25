@@ -1,0 +1,185 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>灯下跑团 · 开始</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:radial-gradient(circle at 60% 0%,#1d3b40 0,#101719 55%);color:#eef1eb;font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif;padding:0 4vw 48px}
+header{display:flex;align-items:center;gap:12px;min-height:82px;max-width:1100px;margin:0 auto}
+header strong{font:600 22px SimSun,serif;letter-spacing:3px;color:#f0c680}
+header small{color:#9aafad}
+.wrap{max-width:1100px;margin:0 auto}
+.card{border:1px solid #334245;background:#192326;border-radius:14px;padding:24px 26px;box-shadow:inset 0 0 0 3px #091517}
+h2{margin:0 0 6px;font-size:1.35em;color:#f0c680;font-family:SimSun,serif;letter-spacing:1px}
+p.sub{margin:0 0 18px;color:#9aafad;font-size:13px}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.grow{flex:1}
+button,input,select{background:#243235;border:1px solid #405254;border-radius:8px;padding:10px 14px;color:inherit;font:inherit;cursor:pointer}
+button:hover{border-color:#e8c788}
+button.gold{background:#f2ce8f;color:#222b29;border-color:#f2ce8f;font-weight:650}
+button.ghost{background:transparent}
+input{min-width:0;cursor:text}
+.identities{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:12px}
+.big{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;padding:24px}
+.big b{font-size:20px;color:#f0c680;font-family:SimSun,serif}
+.big span{font-size:13px;color:#a9bfbb;line-height:1.55}
+.units{display:grid;gap:8px;margin-top:12px;max-height:58vh;overflow:auto;padding-right:4px}
+.unit{display:flex;align-items:center;gap:10px;background:#1d292c;border:1px solid #2f4246;border-radius:10px;padding:10px 12px}
+.unit .nm{flex:1;min-width:0;overflow-wrap:anywhere}
+.unit .tag{font-size:11px;color:#8fe0d8;border:1px solid #3d6a6e;border-radius:999px;padding:1px 8px;white-space:nowrap}
+.unit .tag.off{color:#9aafad;border-color:#3b4a4c}
+.unit button{padding:6px 12px;font-size:13px}
+.newbox{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 4px;padding:12px;border:1px dashed #456064;border-radius:10px;background:#141d20}
+.newbox input{flex:1;min-width:180px}
+.notice{margin:10px 0;padding:10px 14px;border-radius:8px;background:#3b2f1c;border:1px solid #8a7448;color:#ffe2b6;font-size:13px}
+.back{background:transparent;border-color:#3b4c4f;padding:6px 12px;font-size:13px}
+.muted{color:#9aafad;font-size:13px}
+[hidden]{display:none!important}
+@media(max-width:720px){.identities{grid-template-columns:1fr}body{padding:0 4vw 28px}}
+</style>
+<header><strong>◈ 灯下跑团</strong><small>先选游玩身份，再选团</small></header>
+<div class="wrap">
+<div id="notice" class="notice" hidden></div>
+
+<section id="identity" class="card">
+  <h2>你要以什么身份游玩？</h2>
+  <p class="sub">主持人负责选团、开团和备团；玩家加入主持人已经开放的团。</p>
+  <div class="identities">
+    <button id="asGM" class="big"><b>主持人 / GM</b><span>选一个团进入主持台开团；选团页的「＋ 新团」直接进入备团工作（新建团）。</span></button>
+    <button id="asPL" class="big"><b>玩家 / PL</b><span>选一个主持人已开放的团，然后输入主持人给你的邀请码加入。</span></button>
+  </div>
+</section>
+
+<section id="gm" class="card" hidden>
+  <div class="row"><button class="back" onclick="show('identity')">← 返回身份</button><span class="grow"></span><button id="newBtn" class="gold">＋ 新团（备团工作）</button></div>
+  <h2 style="margin-top:14px">选择要开的团</h2>
+  <p class="sub">点一个团进入游玩界面（主持台）；进入后可在右上角切换「备团 / 开团」。要新建团请点右上角「＋ 新团」。</p>
+  <div id="newBox" class="newbox" hidden>
+    <input id="newName" maxlength="40" placeholder="新团名称（1–40 字）">
+    <select id="newSystem" aria-label="开团规则">
+      <option value="">选择开团规则…</option>
+      <option value="mother">母舰 1E</option>
+      <option value="coc">COC 7版</option>
+      <option value="daggerheart">匕首之心</option>
+      <option value="dnd">龙金之劫 / D&D 5e</option>
+      <option value="insane">inSANe</option>
+    </select>
+    <button id="newCreate" class="gold">创建并进入备团工作</button>
+    <button class="ghost" onclick="closeNew()">取消</button>
+    <p id="ruleHint" class="sub" style="margin:0;flex-basis:100%">规则决定骰子盘与检定方式：母舰 1E 为 D100 严格小于目标；COC 7版为 D100 技能检定；匕首之心为希望+恐惧 2D12；龙金之劫/D&D 5e 为 D20+调整值 vs DC；inSANe 为 2D6+修正 ≥ 目标。</p>
+  </div>
+  <div class="row" style="margin-top:8px"><input id="unitSearch" class="grow" placeholder="搜索团名…"></div>
+  <div id="unitRows" class="units"></div>
+</section>
+
+<section id="pl" class="card" hidden>
+  <div class="row"><button class="back" onclick="show('identity')">← 返回身份</button><span class="grow"></span><button class="ghost" onclick="location.assign('/')">直接输入邀请码</button></div>
+  <h2 style="margin-top:14px">选择要加入的团</h2>
+  <p class="sub">这里列出主持人已经开放的团。选中后会在加入页输入主持人给你的邀请码。</p>
+  <div id="plRows" class="units"></div>
+  <p id="plEmpty" class="muted" hidden>主持人还没有开放任何团。请让主持人在主持机「主持人 → 选团」打开你要玩的团。</p>
+</section>
+</div>
+<script>
+const $=id=>document.getElementById(id)
+const token=location.hash.slice(1)||sessionStorage.getItem('entryToken')||''
+if(token)sessionStorage.setItem('entryToken',token)
+let units=[],unitMode='gm'
+let rulebookMap={}
+const RULE_LABEL={mother:'母舰 1E',coc:'COC 7版',daggerheart:'匕首之心',dnd:'龙金之劫 / D&D 5e',insane:'inSANe'}
+function applyRulebooks(list){
+ if(!Array.isArray(list)||!list.length)return
+ for(const r of list)rulebookMap[r.id]=r
+ const sel=$('newSystem')
+ if(sel.options.length<=1){for(const r of list)sel.add(new Option(r.name,r.id))}
+}
+function sysTag(u){const t=document.createElement('span');t.className='tag';t.style.color='#e8c88d';t.style.borderColor='#6b5a3a';t.textContent=(rulebookMap[u.system]?.name||RULE_LABEL[u.system]||'未设规则');return t}
+function note(msg){const n=$('notice');n.hidden=!msg;n.textContent=msg||''}
+function show(id){
+  for(const k of ['identity','gm','pl'])$(k).hidden=k!==id
+  note('')
+  if(id==='gm')loadGm()
+  if(id==='pl')loadPl()
+}
+async function jget(path){const r=await fetch(path,{headers:{'Cache-Control':'no-store'}});return r.json()}
+async function jpost(path,b){
+  const r=await fetch('/'+path,{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(b||{})})
+  const d=await r.json().catch(()=>({}))
+  if(!r.ok)throw Error(d.error||('请求失败 '+r.status))
+  return d
+}
+function drawUnits(){
+  const q=($('unitSearch').value||'').trim().toLowerCase()
+  const rows = units.filter(x=>!q||x.name.toLowerCase().includes(q))
+  const box=$('unitRows');box.replaceChildren()
+  if(!rows.length){box.textContent=q?'没有匹配的团':'暂无团，点右上角「＋ 新团」建一个。';return}
+  for(const u of rows){
+    const d=document.createElement('div');d.className='unit'
+    const nm=document.createElement('div');nm.className='nm';nm.textContent=u.id==='default'?'默认团（02 宇普西龙14号疑云）':u.name;d.append(nm)
+    d.append(sysTag(u))
+    const tag=document.createElement('span');tag.className='tag'+(u.open?'':' off');tag.textContent=u.open?'已开放':'未打开';d.append(tag)
+    const go=document.createElement('button');go.className='gold';go.textContent='进入游玩';go.onclick=()=>enterUnit(u);d.append(go)
+    box.append(d)
+  }
+}
+async function loadGm(){
+  if(!token){$('unitRows').textContent='主持入口凭证缺失：请从本机桌面入口或 host.html 打开。';return}
+  $('unitRows').textContent='载入团列表…'
+  try{
+    const r=await jpost('units',{})
+    const pub=await jget('/entryUnits').catch(()=>({units:[]}))
+    applyRulebooks(pub.rulebooks)
+    const openSet=new Set((pub.units||[]).filter(x=>x.open).map(x=>x.id))
+    units=(r.units||[]).map(x=>({...x,open:openSet.has(x.id)||x.id===r.current}))
+    drawUnits()
+  }catch(e){$('unitRows').textContent='载入失败：'+e.message}
+}
+async function enterUnit(u){
+  note('正在进入「'+(u.name||'')+'」…')
+  try{
+    const r=await jpost('openUnit',{id:u.id})
+    if(!r.session)throw Error('没有拿到主持席位')
+    sessionStorage.setItem('seat',r.session)
+    location.assign('/play?play#'+r.session)
+  }catch(e){note('进入失败：'+e.message)}
+}
+function openNew(){$('newBox').hidden=false;$('newName').focus()}
+function closeNew(){$('newBox').hidden=true;$('newName').value='';$('newSystem').value=''}
+async function createNew(){
+  const name=$('newName').value.trim(),system=$('newSystem').value
+  if(!name){note('请输入新团名称');return}
+  if(!system){note('请先选择开团规则（骰子方式和检定规则会随规则注入）');$('newSystem').focus();return}
+  note('正在创建并进入备团工作…')
+  try{
+    const r=await jpost('openUnit',{create:true,name,system})
+    if(!r.session)throw Error('没有拿到主持席位')
+    sessionStorage.setItem('seat',r.session)
+    location.assign('/play?prep#'+r.session)
+  }catch(e){note('创建失败：'+e.message)}
+}
+async function loadPl(){
+  $('plRows').textContent='载入已开放的团…'
+  try{
+    const r=await jget('/entryUnits')
+    applyRulebooks(r.rulebooks)
+    const open=(r.units||[]).filter(x=>x.open)
+    const box=$('plRows');box.replaceChildren()
+    $('plEmpty').hidden=!!open.length
+    for(const u of open){
+      const d=document.createElement('div');d.className='unit'
+      const nm=document.createElement('div');nm.className='nm';nm.textContent=u.id==='default'?'默认团（02 宇普西龙14号疑云）':u.name;d.append(nm)
+      d.append(sysTag(u))
+      const go=document.createElement('button');go.className='gold';go.textContent='加入这个团';go.onclick=()=>location.assign('/?unit='+encodeURIComponent(u.name));d.append(go)
+      box.append(d)
+    }
+    if(!open.length)box.textContent=''
+  }catch(e){$('plRows').textContent='载入失败：'+e.message}
+}
+$('asGM').onclick=()=>show('gm')
+$('asPL').onclick=()=>show('pl')
+$('newBtn').onclick=openNew
+$('newCreate').onclick=createNew
+$('newName').addEventListener('keydown',e=>{if(e.key==='Enter')createNew()})
+$('newSystem').addEventListener('change',()=>{const r=rulebookMap[$('newSystem').value];if(r&&r.hint)$('ruleHint').textContent='规则：'+r.name+' · '+r.hint})
+$('unitSearch').addEventListener('input',drawUnits)
+show('identity')
+</script>
+</html>

@@ -1,0 +1,183 @@
+{
+  "title": "Y-14 · 站内探索",
+  "nodes": [
+    {
+      "id": "dock",
+      "name": "对接舱 2",
+      "x": 68,
+      "y": 43
+    },
+    {
+      "id": "lock",
+      "name": "入站气闸",
+      "x": 205,
+      "y": 43
+    },
+    {
+      "id": "shop",
+      "name": "工作间",
+      "x": 205,
+      "y": 134
+    },
+    {
+      "id": "ship",
+      "name": "对接舱 1",
+      "x": 68,
+      "y": 134
+    },
+    {
+      "id": "hall",
+      "name": "宿舍区",
+      "x": 395,
+      "y": 134
+    },
+    {
+      "id": "mess",
+      "name": "食堂",
+      "x": 395,
+      "y": 43
+    },
+    {
+      "id": "garden",
+      "name": "水培园",
+      "x": 551,
+      "y": 43
+    },
+    {
+      "id": "bath",
+      "name": "澡堂",
+      "x": 551,
+      "y": 134
+    },
+    {
+      "id": "shaft",
+      "name": "吊顶夹层",
+      "x": 395,
+      "y": 225
+    },
+    {
+      "id": "duct",
+      "name": "风管",
+      "x": 551,
+      "y": 225
+    },
+    {
+      "id": "lift",
+      "name": "货梯",
+      "x": 205,
+      "y": 225
+    },
+    {
+      "id": "mine",
+      "name": "矿井底",
+      "x": 205,
+      "y": 310
+    },
+    {
+      "id": "tunnel",
+      "name": "采矿通道",
+      "x": 68,
+      "y": 310
+    },
+    {
+      "id": "deep",
+      "name": "深处",
+      "x": 68,
+      "y": 225
+    },
+    {
+      "id": "gap",
+      "name": "岩缝",
+      "x": 395,
+      "y": 310
+    },
+    {
+      "id": "ante",
+      "name": "前厅",
+      "x": 551,
+      "y": 310
+    }
+  ],
+  "edges": [
+    [
+      "dock",
+      "lock"
+    ],
+    [
+      "lock",
+      "shop"
+    ],
+    [
+      "shop",
+      "ship"
+    ],
+    [
+      "shop",
+      "hall"
+    ],
+    [
+      "hall",
+      "mess"
+    ],
+    [
+      "hall",
+      "bath"
+    ],
+    [
+      "mess",
+      "garden"
+    ],
+    [
+      "hall",
+      "shaft"
+    ],
+    [
+      "shaft",
+      "duct"
+    ],
+    [
+      "duct",
+      "bath"
+    ],
+    [
+      "duct",
+      "mess"
+    ],
+    [
+      "shop",
+      "lift"
+    ],
+    [
+      "lift",
+      "mine"
+    ],
+    [
+      "mine",
+      "tunnel"
+    ],
+    [
+      "tunnel",
+      "deep"
+    ],
+    [
+      "tunnel",
+      "gap"
+    ],
+    [
+      "gap",
+      "ante"
+    ],
+    [
+      "mess",
+      "bath"
+    ],
+    [
+      "duct",
+      "shop"
+    ]
+  ],
+  "known": [
+    "dock"
+  ],
+  "current": "dock"
+}
